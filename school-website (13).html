@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alderwood School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e2a43;
+    --bark:#1c6ea4;
+    --bark-2:#3a6f92;
+    --moss:#2f9bb0;
+    --moss-dark:#124a68;
+    --amber:#f2a541;
+    --amber-dark:#c97f1e;
+    --paper:#eaf3fb;
+    --paper-2:#d7e9f7;
+    --card:#ffffff;
+    --line: rgba(14,42,67,0.14);
+    --rust:#a3452b;
+    --shadow: 0 10px 30px rgba(14,42,67,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Source Sans 3', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    line-height:1.08;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--amber);color:var(--paper);}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--moss-dark);
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px;height:1px;background:var(--amber-dark);display:inline-block;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  /* ---------- ring mark (signature element) ---------- */
+  .ringmark{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .ringmark img{height:100%;width:auto;object-fit:contain;display:block;}
+  #navRingmark{height:40px;max-width:140px;}
+  #footerRingmark{height:34px;max-width:120px;}
+  #loginScreenRingmark{height:52px;max-width:170px;}
+  #sidebarRingmark{height:32px;max-width:110px;}
+  .ringmark svg circle{fill:none;stroke-width:2.4;}
+
+  /* ---------- header ---------- */
+  header.site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(242,238,227,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{background:var(--bark);color:#e6e0cd;}
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:7px 28px;font-size:12px;
+  }
+  .topbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;}
+  .topbar-sep{opacity:0.5;}
+  .topbar-right{font-family:'IBM Plex Mono',monospace;letter-spacing:0.03em;flex-shrink:0;}
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:18px;flex-wrap:wrap;row-gap:10px;
+    padding:14px 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-0.01em;}
+  .brand-name small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--moss-dark);margin-top:1px;}
+  nav.main-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap;row-gap:8px;flex:1;justify-content:center;min-width:0;}
+  nav.main-links a{
+    font-size:14.5px;font-weight:600;color:var(--bark);position:relative;padding:6px 0;white-space:nowrap;
+  }
+  nav.main-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--amber);transition:width .25s ease;
+  }
+  nav.main-links a:hover::after{width:100%;}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:100px;border:1px solid transparent;
+    font-weight:600;font-size:14px;white-space:nowrap;transition:all .2s ease;
+  }
+  .btn-primary{background:var(--bark);color:var(--paper);}
+  .btn-primary:hover{background:var(--ink);}
+  .btn-outline{border-color:var(--bark);color:var(--bark);background:transparent;}
+  .btn-outline:hover{background:var(--bark);color:var(--paper);}
+  .btn-ghost{color:var(--bark);font-weight:600;font-size:14px;padding:8px 4px;border-bottom:1px solid var(--line);}
+  .btn-sm{padding:7px 14px;font-size:13px;border-radius:8px;}
+  .btn-danger{background:transparent;color:var(--rust);border:1px solid rgba(163,69,43,0.35);}
+  .btn-danger:hover{background:var(--rust);color:#fff;}
+  .hamburger{display:none;background:none;border:none;padding:8px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+
+  .nav-dropdown{position:relative;}
+  .nav-dropdown-menu{
+    position:absolute;top:calc(100% + 10px);right:0;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;box-shadow:var(--shadow);min-width:210px;padding:8px;display:none;z-index:80;
+  }
+  .nav-dropdown-menu.open{display:block;}
+  .nav-dropdown-menu a{display:block;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--bark);}
+  .nav-dropdown-menu a:hover{background:var(--paper-2);}
+  .nav-dropdown-menu a.primary{color:var(--amber-dark);}
+  .nav-dropdown-menu .divider{height:1px;background:var(--line);margin:6px 4px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:86px 0 70px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr;max-width:640px;
+  }
+  .hero h1{font-size:clamp(38px,5vw,60px);color:var(--ink);}
+  .hero h1 em{font-style:italic;color:var(--moss-dark);}
+  .hero-sub{margin-top:20px;font-size:18px;line-height:1.6;color:var(--bark);max-width:480px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:34px;margin-top:46px;}
+  .hero-stat b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--ink);}
+  .hero-stat span{font-size:12.5px;color:var(--bark-2);font-family:'IBM Plex Mono',monospace;letter-spacing:0.03em;}
+  .hero-blob-layer{
+    position:absolute;inset:-15% -5%;z-index:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none;filter:blur(2px);
+  }
+  .hero-blob-layer.active{opacity:1;}
+  .hero-blob-layer.has-image{inset:0;filter:none;}
+  #heroSlideContent{min-height:230px;}
+  #heroSlideContent .slide-inner{animation:heroFadeIn .6s ease;}
+  @keyframes heroFadeIn{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .hero-slider-controls{
+    display:flex;align-items:center;justify-content:center;gap:18px;margin-top:36px;
+  }
+  .slider-arrow{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--bark);line-height:1;
+    transition:all .2s ease;flex-shrink:0;
+  }
+  .slider-arrow:hover{background:var(--bark);color:var(--paper);border-color:var(--bark);}
+  .slider-dots{display:flex;gap:9px;}
+  .slider-dots button{
+    width:9px;height:9px;border-radius:50%;border:none;background:var(--line);padding:0;transition:all .25s ease;
+  }
+  .slider-dots button.active{background:var(--amber);width:26px;border-radius:6px;}
+  .hero-ticker{
+    margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:14px 0;overflow:hidden;position:relative;
+  }
+  .ticker-track{display:flex;gap:46px;white-space:nowrap;animation:scrollTicker 28s linear infinite;}
+  .ticker-track span{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--bark-2);}
+  .ticker-track b{color:var(--amber-dark);margin-right:8px;}
+  @keyframes scrollTicker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0;}
+  section.alt{background:var(--paper-2);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);}
+  .section-head p{max-width:420px;color:var(--bark-2);font-size:15.5px;line-height:1.6;}
+
+  .divider-rings{display:flex;align-items:center;gap:10px;margin:0 0 20px;}
+  .divider-rings .line{flex:1;height:1px;background:var(--line);}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .value-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;}
+  .value-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
+  .value-card h4{font-size:16.5px;margin-bottom:8px;}
+  .value-card p{font-size:14px;color:var(--bark-2);line-height:1.55;}
+  .principal-card{
+    background:var(--bark);color:var(--paper);border-radius:var(--radius);padding:32px;position:relative;
+  }
+  .principal-card .eyebrow{color:var(--amber);}
+  .principal-card .eyebrow::before{background:var(--amber);}
+  .principal-quote{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.5;margin:18px 0;}
+  .principal-name{font-weight:600;font-size:14.5px;}
+  .principal-role{font-size:12.5px;color:#bcdcf0;font-family:'IBM Plex Mono',monospace;}
+
+  /* academics: growth rings bands */
+  .rings-bands{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .band-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;}
+  .band-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .band-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+  .band-badge{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--paper-2);border:1px solid var(--line);border-radius:100px;padding:5px 12px;color:var(--bark-2);}
+  .band-card h3{font-size:22px;margin-bottom:6px;}
+  .band-card .grade{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--moss-dark);}
+  .band-card p.desc{margin-top:14px;font-size:14.5px;color:var(--bark-2);line-height:1.6;}
+  .band-list{margin-top:16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .band-list li{font-size:13.5px;color:var(--bark);display:flex;gap:8px;align-items:baseline;}
+  .band-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex-shrink:0;transform:translateY(-2px);}
+
+  /* admissions */
+  .adm-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;}
+  .steps{display:flex;flex-direction:column;gap:0;margin-top:26px;}
+  .step{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);}
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step-ring{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber-dark);border:1px solid var(--amber-dark);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step h4{font-size:16px;margin-bottom:4px;}
+  .step p{font-size:13.5px;color:var(--bark-2);line-height:1.5;}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--bark-2);margin-bottom:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+  .field input, .field select, .field textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;
+    font-family:inherit;font-size:14.5px;color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:90px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--moss);outline-offset:1px;}
+  .form-msg{margin-top:14px;font-size:13.5px;padding:12px 14px;border-radius:8px;display:none;}
+  .form-msg.show{display:block;}
+  .form-msg.ok{background:rgba(63,90,68,0.12);color:var(--moss-dark);}
+  .form-msg.err{background:rgba(163,69,43,0.12);color:var(--rust);}
+
+  /* faculty */
+  .faculty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .fac-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;}
+  .fac-avatar{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:#fff;margin-bottom:14px;
+  }
+  .fac-card h4{font-size:16px;margin-bottom:2px;}
+  .fac-card .subj{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--moss-dark);margin-bottom:10px;display:block;}
+  .fac-card p.bio{font-size:13px;color:var(--bark-2);line-height:1.55;}
+
+  /* gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;}
+  .gallery-grid .g-item:nth-child(6n+1){grid-column:span 2;grid-row:span 2;}
+  .g-item{border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;}
+  .g-item span{font-size:12.5px;font-weight:600;position:relative;z-index:2;font-family:'IBM Plex Mono',monospace;}
+  .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);}
+  .g-item svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.9;}
+
+  /* notices & events */
+  .ne-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;}
+  .notice-item{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);}
+  .notice-item:last-child{border-bottom:1px solid var(--line);}
+  .notice-date{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber-dark);width:74px;flex-shrink:0;padding-top:2px;}
+  .notice-body h4{font-size:16px;margin-bottom:6px;}
+  .notice-body p{font-size:13.5px;color:var(--bark-2);line-height:1.55;}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;background:var(--paper-2);border-radius:100px;padding:3px 10px;margin-bottom:8px;color:var(--moss-dark);}
+  .event-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:16px;margin-bottom:14px;align-items:center;}
+  .event-date-box{background:var(--bark);color:var(--paper);border-radius:10px;width:58px;height:58px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .event-date-box .d{font-family:'Fraunces',serif;font-weight:600;font-size:20px;line-height:1;}
+  .event-date-box .m{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;}
+  .event-card h4{font-size:15.5px;margin-bottom:3px;}
+  .event-card .meta{font-size:12.5px;color:var(--bark-2);font-family:'IBM Plex Mono',monospace;}
+
+  /* nepali BS calendar */
+  .bscal-today-banner{
+    display:flex;gap:0;background:var(--bark);border-radius:var(--radius);overflow:hidden;margin-bottom:32px;flex-wrap:wrap;
+  }
+  .bscal-today-item{
+    flex:1;min-width:180px;padding:22px 26px;border-right:1px solid rgba(255,255,255,0.12);
+  }
+  .bscal-today-item:last-child{border-right:none;}
+  .bscal-today-item .label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#bcdcf0;margin-bottom:8px;}
+  .bscal-today-item .value{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:#fff;}
+  .bscal-today-item .value.mono{font-family:'IBM Plex Mono',monospace;font-size:19px;letter-spacing:0.02em;}
+  .bscal-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:start;}
+  .bscal-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+  .bscal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .bscal-title{font-family:'Fraunces',serif;font-weight:600;font-size:19px;display:flex;gap:8px;align-items:baseline;}
+  .bscal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:8px;}
+  .bscal-weekdays span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--bark-2);padding:6px 0;}
+  .bscal-weekdays span.sat{color:var(--rust);font-weight:600;}
+  .bscal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .bscal-cell{
+    aspect-ratio:1;border-radius:9px;background:var(--paper-2);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;position:relative;cursor:default;border:1px solid transparent;
+  }
+  .bscal-cell.empty{background:transparent;}
+  .bscal-cell.sat{background:rgba(163,69,43,0.08);}
+  .bscal-cell.today{border-color:var(--amber);box-shadow:0 0 0 2px rgba(242,165,65,0.35) inset;}
+  .bscal-cell .num{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--ink);}
+  .bscal-cell.sat .num{color:var(--rust);}
+  .bscal-cell .dots{display:flex;gap:3px;margin-top:3px;position:absolute;bottom:6px;}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+  .dot.holiday{background:var(--rust);}
+  .dot.exam{background:var(--bark);}
+  .dot.event{background:var(--amber-dark);}
+  .dot.other{background:var(--moss-dark);}
+  .bscal-legend{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;}
+  .bscal-legend span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--bark-2);font-family:'IBM Plex Mono',monospace;}
+  .bscal-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;}
+  .bscal-item .bday{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--ink);width:36px;flex-shrink:0;}
+  .bscal-item h4{font-size:14.5px;margin-bottom:3px;}
+  .bscal-item p{font-size:12.5px;color:var(--bark-2);}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-list{display:flex;flex-direction:column;gap:22px;margin-top:24px;}
+  .contact-list .row{display:flex;gap:14px;align-items:flex-start;}
+  .contact-list b{display:block;font-size:14px;}
+  .contact-list span{font-size:13.5px;color:var(--bark-2);}
+  .map-box{
+    height:100%;min-height:220px;border-radius:var(--radius);background:var(--moss-dark);position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  footer{background:var(--ink);color:#b9d3e8;padding:56px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 0.8fr 0.9fr 0.9fr 1.1fr;gap:36px;margin-bottom:40px;}
+  .footer-map-box{border-radius:10px;overflow:hidden;position:relative;}
+  .footer-map-box svg{display:block;width:100%;height:auto;}
+  .footer-map-box span{
+    display:block;font-size:11.5px;color:#e3f0fa;margin-top:8px;font-family:'IBM Plex Mono',monospace;line-height:1.4;
+  }
+  .footer-brand .brand-name{color:#fff;}
+  footer .brand-name small{color:#8fb8d6;}
+  footer p{font-size:13.5px;line-height:1.6;color:#8fb8d6;margin-top:14px;max-width:280px;}
+  .footer-col h5{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#8fb8d6;margin-bottom:16px;}
+  .footer-col a, .footer-col span{display:block;font-size:14px;margin-bottom:10px;color:#e3f0fa;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;color:#7fa3c2;flex-wrap:wrap;gap:10px;}
+  .footer-bottom a{text-decoration:underline;}
+
+  /* ================= ADMIN ================= */
+  #admin-view{display:none;min-height:100vh;background:var(--paper);}
+  .admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .admin-login-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px;width:100%;max-width:380px;box-shadow:var(--shadow);}
+  .admin-login-card .ringmark{margin-bottom:18px;}
+  .admin-login-card h2{font-size:24px;margin-bottom:6px;}
+  .admin-login-card p.sub{font-size:13.5px;color:var(--bark-2);margin-bottom:26px;}
+  .admin-hint{margin-top:16px;font-size:12px;color:var(--bark-2);background:var(--paper-2);padding:10px 12px;border-radius:8px;}
+  .admin-error{color:var(--rust);font-size:13px;margin-top:10px;display:none;}
+
+  .admin-shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+  .admin-side{background:var(--bark);color:var(--paper);padding:26px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;}
+  .admin-side .brand{margin-bottom:34px;padding:0 8px;}
+  .admin-side .brand-name{color:#fff;}
+  .admin-nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+  .admin-nav button{
+    display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;color:#bcdcf0;
+    padding:12px 12px;border-radius:9px;font-size:14px;font-weight:600;font-family:inherit;
+  }
+  .admin-nav button:hover{background:rgba(255,255,255,0.06);}
+  .admin-nav button.active{background:var(--amber);color:var(--ink);}
+  .admin-side-bottom{display:flex;flex-direction:column;gap:8px;}
+  .admin-side-bottom button{background:none;border:1px solid rgba(255,255,255,0.18);color:#bcdcf0;padding:10px;border-radius:9px;font-size:13px;font-family:inherit;font-weight:600;}
+  .admin-side-bottom button:hover{background:rgba(255,255,255,0.08);}
+
+  .admin-main{padding:36px 44px;overflow-y:auto;}
+  .admin-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;}
+  .admin-topbar h2{font-size:26px;}
+  .admin-topbar p{font-size:13.5px;color:var(--bark-2);margin-top:4px;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:36px;}
+  .kpi-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;}
+  .kpi-card .label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;color:var(--bark-2);letter-spacing:0.04em;}
+  .kpi-card .num{font-family:'Fraunces',serif;font-size:32px;font-weight:600;margin-top:8px;}
+  .kpi-card .sub{font-size:12px;color:var(--moss-dark);margin-top:4px;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:24px;}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .panel-head h3{font-size:18px;}
+
+  table.admin-table{width:100%;border-collapse:collapse;}
+  table.admin-table th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;
+    color:var(--bark-2);border-bottom:1px solid var(--line);padding:10px 8px;
+  }
+  table.admin-table td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top;}
+  table.admin-table tr:last-child td{border-bottom:none;}
+  .row-actions{display:flex;gap:8px;}
+  .status-pill{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;text-transform:uppercase;}
+  .status-new{background:rgba(198,138,61,0.18);color:var(--amber-dark);}
+  .status-reviewed{background:rgba(63,90,68,0.15);color:var(--moss-dark);}
+  .status-accepted{background:rgba(63,90,68,0.28);color:var(--moss-dark);}
+  .status-declined{background:rgba(163,69,43,0.14);color:var(--rust);}
+
+  .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .admin-empty{padding:30px;text-align:center;color:var(--bark-2);font-size:14px;}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(14,42,67,0.5);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:var(--card);border-radius:14px;padding:28px;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;}
+  .modal-box h3{font-size:19px;margin-bottom:20px;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+
+  .toast{
+    position:fixed;bottom:26px;right:26px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:10px;
+    font-size:13.5px;box-shadow:var(--shadow);z-index:300;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;
+    max-width:360px;line-height:1.5;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  select.admin-select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12px;background:#fff;}
+
+  .color-swatch{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);}
+
+  @media(max-width:1180px){
+    nav.main-links{display:none;}
+    .hamburger{display:block;}
+  }
+  @media(max-width:980px){
+    .about-grid, .adm-grid, .ne-grid, .contact-grid, .bscal-layout{grid-template-columns:1fr;}
+    .rings-bands{grid-template-columns:1fr;}
+    .faculty-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .admin-shell{grid-template-columns:1fr;}
+    .admin-side{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;}
+    .admin-nav{flex-direction:row;flex-wrap:wrap;}
+    .admin-main{padding:22px;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+    .admin-form-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:600px){
+    .faculty-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid .g-item:nth-child(6n+1){grid-column:span 2;grid-row:span 1;}
+    .form-row{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:1fr;}
+    .topbar-inner{justify-content:center;text-align:center;padding:8px 20px;}
+    .topbar-left{justify-content:center;width:100%;}
+    .topbar-right{width:100%;text-align:center;}
+  }
+  #printArea{display:none;}
+  @media print{
+    body > *:not(#printArea){display:none !important;}
+    #printArea{display:block !important;}
+    .print-card{
+      padding:36px;max-width:720px;margin:0 auto;page-break-after:always;font-family:'Source Sans 3',sans-serif;color:#1a1a1a;
+    }
+    .print-card:last-child{page-break-after:auto;}
+    .print-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid #1c6ea4;padding-bottom:16px;margin-bottom:22px;}
+    .print-head img{max-width:130px;max-height:56px;width:auto;height:auto;object-fit:contain;}
+    .print-head h1{font-family:'Fraunces',serif;font-size:20px;margin:0;}
+    .print-head p{margin:2px 0 0;font-size:12px;color:#555;}
+    .print-title{font-size:15px;font-weight:700;margin:18px 0 14px;text-transform:uppercase;letter-spacing:0.04em;}
+    .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-bottom:16px;}
+    .print-field label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em;color:#777;margin-bottom:3px;}
+    .print-field div{font-size:14px;font-weight:600;}
+    .print-status{display:inline-block;padding:6px 16px;border-radius:100px;font-weight:700;font-size:13px;text-transform:uppercase;border:2px solid #1a1a1a;margin-top:6px;}
+    .print-note{margin-top:14px;font-size:13px;background:#f4f4f4;padding:12px 14px;border-radius:6px;}
+    .print-foot{margin-top:30px;font-size:10.5px;color:#888;border-top:1px solid #ddd;padding-top:10px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .ticker-track{animation:none;}
+    #heroSlideContent .slide-inner{animation:none;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC SITE ============ -->
+<div id="site">
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span id="topbarBsDate">&nbsp;</span>
+        <span class="topbar-sep">&middot;</span>
+        <span id="topbarTithi">&nbsp;</span>
+      </div>
+      <div class="topbar-right">
+        <span id="topbarClock" class="mono">&nbsp;</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap nav-row">
+    <a href="#home" class="brand">
+      <span class="ringmark" id="navRingmark" aria-hidden="true" style="display:none;"></span>
+      <span class="brand-name"><span id="navSchoolName">Alderwood School</span><small id="navTagline">Est. 1974 &middot; Grades K&ndash;12</small></span>
+    </a>
+    <nav class="main-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#notices">Notices</a>
+      <a href="#events">Events</a>
+      <a href="#schoolcalendar">School Calendar</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#admissions" class="btn btn-primary">Apply now</a>
+      <div class="nav-dropdown" id="loginNavDropdown">
+        <button class="btn btn-outline btn-sm" onclick="toggleLoginNav(event)" aria-haspopup="true" aria-expanded="false">Login &#9662;</button>
+        <div class="nav-dropdown-menu" id="loginNavMenu">
+          <a href="#" class="primary" onclick="goToAdmin();return false;">Website Login</a>
+          <div id="loginNavCustomLinks"></div>
+        </div>
+      </div>
+      <button class="hamburger" onclick="toggleMobileNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" style="display:none;flex-direction:column;padding:10px 28px 20px;gap:14px;border-top:1px solid var(--line);">
+    <a href="#about" onclick="toggleMobileNav()">About</a>
+    <a href="#academics" onclick="toggleMobileNav()">Academics</a>
+    <a href="#admissions" onclick="toggleMobileNav()">Admissions</a>
+    <a href="#faculty" onclick="toggleMobileNav()">Faculty</a>
+    <a href="#gallery" onclick="toggleMobileNav()">Gallery</a>
+    <a href="#notices" onclick="toggleMobileNav()">Notices</a>
+    <a href="#events" onclick="toggleMobileNav()">Events</a>
+    <a href="#schoolcalendar" onclick="toggleMobileNav()">School Calendar</a>
+    <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    <a href="#" onclick="goToAdmin();return false;" style="color:var(--amber-dark);">Website Login</a>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero" id="heroSection">
+    <div class="hero-blob-layer layer-a" id="heroBlobA"></div>
+    <div class="hero-blob-layer layer-b" id="heroBlobB"></div>
+    <div class="wrap" style="position:relative;z-index:1;">
+      <div class="hero-grid">
+        <div>
+          <div id="heroSlideContent" aria-live="polite"></div>
+          <div class="hero-stats" id="heroStatsContainer"></div>
+        </div>
+      </div>
+      <div class="hero-slider-controls">
+        <button class="slider-arrow" onclick="heroPrev()" aria-label="Previous slide">&#8249;</button>
+        <div class="slider-dots" id="heroDots"></div>
+        <button class="slider-arrow" onclick="heroNext()" aria-label="Next slide">&#8250;</button>
+      </div>
+      <div class="hero-ticker">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="divider-rings"><span class="eyebrow">01 &mdash; About</span><span class="line"></span></div>
+      <div class="about-grid">
+        <div>
+          <h2 id="aboutHeadingEl">An education built like a tree grows</h2>
+          <p id="aboutBodyEl" style="margin-top:16px;font-size:16px;color:var(--bark-2);line-height:1.7;"></p>
+          <div class="value-list" id="valueListContainer"></div>
+        </div>
+        <div class="principal-card">
+          <p class="eyebrow">A note from the principal</p>
+          <p class="principal-quote" id="principalMsg">&ldquo;We don't measure a class by how quiet it is, but by how many good questions get asked in it. That's the standard we hold ourselves to, every day.&rdquo;</p>
+          <p class="principal-name" id="principalName">Dr. Miriam Okafor</p>
+          <p class="principal-role">Head of School</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="academics" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="divider-rings"><span class="eyebrow">02 &mdash; Academics</span><span class="line"></span></div>
+          <h2>Three growth bands, one continuous path</h2>
+        </div>
+        <p>Curriculum is organized into three bands, each building the skills the next one depends on.</p>
+      </div>
+      <div class="rings-bands" id="ringsBandsContainer"></div>
+    </div>
+  </section>
+
+  <section id="admissions">
+    <div class="wrap">
+      <div class="divider-rings"><span class="eyebrow">03 &mdash; Admissions</span><span class="line"></span></div>
+      <div class="adm-grid">
+        <div>
+          <h2>How to apply</h2>
+          <p style="margin-top:14px;font-size:15.5px;color:var(--bark-2);line-height:1.6;">We admit new students for Kindergarten through Grade 11 each year, with a small number of spaces reopening as space allows. The process is unhurried on purpose &mdash; we want to get to know your family, and want you to get to know us.</p>
+          <div class="steps">
+            <div class="step"><div class="step-ring">1</div><div><h4>Submit an inquiry</h4><p>Send the short form and our admissions team will follow up within three business days.</p></div></div>
+            <div class="step"><div class="step-ring">2</div><div><h4>Visit the campus</h4><p>Tour the grounds, sit in on a class, and meet the teachers in your child's grade band.</p></div></div>
+            <div class="step"><div class="step-ring">3</div><div><h4>Complete the application</h4><p>Submit records, a family statement, and (for Grade 6+) a short student interview.</p></div></div>
+            <div class="step"><div class="step-ring">4</div><div><h4>Hear back</h4><p>Admissions decisions are released on a rolling basis, typically within four weeks.</p></div></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 style="font-size:20px;margin-bottom:6px;">Request more information</h3>
+          <p style="font-size:13.5px;color:var(--bark-2);margin-bottom:20px;">No commitment &mdash; this just opens a conversation with our admissions office.</p>
+          <form id="admissionForm" onsubmit="return submitAdmission(event)">
+            <div class="form-row">
+              <div class="field"><label for="admName">Parent / guardian name</label><input id="admName" required></div>
+              <div class="field"><label for="admChild">Student's first name</label><input id="admChild" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="admEmail">Email</label><input id="admEmail" type="email" required></div>
+              <div class="field"><label for="admPhone">Phone</label><input id="admPhone" type="tel"></div>
+            </div>
+            <div class="field">
+              <label for="admGrade">Grade applying for</label>
+              <select id="admGrade" required>
+                <option value="">Select a grade</option>
+                <option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option>
+                <option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option>
+              </select>
+            </div>
+            <div class="field"><label for="admMsg">Anything we should know?</label><textarea id="admMsg" placeholder="Optional"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send inquiry</button>
+            <div class="form-msg" id="admFormMsg"></div>
+          </form>
+          <div style="border-top:1px solid var(--line);margin-top:26px;padding-top:22px;">
+            <h3 style="font-size:16.5px;margin-bottom:6px;">Check your application status</h3>
+            <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;">Enter the reference ID you received when you submitted your inquiry.</p>
+            <form onsubmit="return checkAdmissionStatus(event)" style="display:flex;gap:10px;">
+              <input id="statusRefInput" placeholder="e.g. A1B2C3" style="flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14.5px;text-transform:uppercase;">
+              <button type="submit" class="btn btn-outline btn-sm">Check</button>
+            </form>
+            <div class="form-msg" id="statusResultBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faculty" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="divider-rings"><span class="eyebrow">04 &mdash; Faculty</span><span class="line"></span></div>
+          <h2>Teachers your child will remember</h2>
+        </div>
+        <p>A sample of the people leading classrooms across all three growth bands this year.</p>
+      </div>
+      <div class="faculty-grid" id="facultyGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="divider-rings"><span class="eyebrow">05 &mdash; Gallery</span><span class="line"></span></div>
+          <h2>Life on campus</h2>
+        </div>
+        <p>Moments from classrooms, the fields, and the fourteen wooded acres between them.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section id="notices" class="alt">
+    <div class="wrap">
+      <div class="ne-grid">
+        <div>
+          <div class="divider-rings"><span class="eyebrow">06 &mdash; Notices</span><span class="line"></span></div>
+          <h2>School notices</h2>
+          <div id="noticesList" style="margin-top:10px;"></div>
+        </div>
+        <div id="events">
+          <div class="divider-rings"><span class="eyebrow">07 &mdash; Events</span><span class="line"></span></div>
+          <h2>Upcoming events</h2>
+          <div id="eventsList" style="margin-top:20px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schoolcalendar">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="divider-rings"><span class="eyebrow">08 &mdash; School calendar</span><span class="line"></span></div>
+          <h2>School calendar &mdash; B.S.</h2>
+        </div>
+        <p>Holidays, exams, and events tracked on the Nepali (Bikram Sambat) calendar used across our academic year.</p>
+      </div>
+      <div class="bscal-today-banner">
+        <div class="bscal-today-item"><span class="label">Today (B.S.)</span><span class="value" id="bigBsDate">&nbsp;</span></div>
+        <div class="bscal-today-item"><span class="label">Time now</span><span class="value mono" id="bigClock">&nbsp;</span></div>
+        <div class="bscal-today-item"><span class="label">Tithi</span><span class="value" id="bigTithi">&nbsp;</span></div>
+      </div>
+      <div class="bscal-layout">
+        <div class="bscal-card">
+          <p class="mono" id="bscalTodayLabel" style="font-size:12.5px;color:var(--amber-dark);margin-bottom:14px;"></p>
+          <div class="bscal-nav">
+            <button class="slider-arrow" onclick="publicBsChangeMonth(-1)" aria-label="Previous month">&#8249;</button>
+            <div class="bscal-title"><span id="bscalMonthName"></span> <span id="bscalYear" class="mono"></span></div>
+            <button class="slider-arrow" onclick="publicBsChangeMonth(1)" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="bscal-weekdays">
+            <span>आ</span><span>सो</span><span>मं</span><span>बु</span><span>बि</span><span>शु</span><span class="sat">श</span>
+          </div>
+          <div class="bscal-grid" id="bscalGrid"></div>
+          <div class="bscal-legend">
+            <span><i class="dot holiday"></i>Holiday</span>
+            <span><i class="dot exam"></i>Exam</span>
+            <span><i class="dot event"></i>Event</span>
+            <span><i class="dot other"></i>Other</span>
+            <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="publicBsJumpToday()">Jump to today</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:19px;margin-bottom:16px;">This month</h3>
+          <div id="bscalList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="divider-rings"><span class="eyebrow">09 &mdash; Contact</span><span class="line"></span></div>
+      <div class="contact-grid">
+        <div>
+          <h2>Come visit us</h2>
+          <div class="contact-list">
+            <div class="row"><div><b>Address</b><span id="contactAddress">418 Alderwood Lane, Marion Falls</span></div></div>
+            <div class="row"><div><b>Phone</b><span id="contactPhone">(555) 214-0388</span></div></div>
+            <div class="row"><div><b>Email</b><span id="contactEmail">admissions@alderwood.edu</span></div></div>
+            <div class="row"><div><b>Office hours</b><span id="contactHours">Weekdays, 8:00am &ndash; 4:30pm</span></div></div>
+          </div>
+        </div>
+        <div class="map-box">
+          <svg width="90%" height="90%" viewBox="0 0 300 220"><rect width="300" height="220" fill="#124a68"/><circle cx="150" cy="110" r="80" fill="none" stroke="#f2a541" stroke-width="1" opacity="0.5"/><circle cx="150" cy="110" r="55" fill="none" stroke="#eaf3fb" stroke-width="1" opacity="0.4"/><circle cx="150" cy="110" r="6" fill="#f2a541"/><text x="150" y="150" text-anchor="middle" fill="#d7e9f7" font-family="IBM Plex Mono" font-size="11">Marion Falls campus map</text></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand"><span class="ringmark" id="footerRingmark" aria-hidden="true" style="display:none;"></span><span class="brand-name" id="footerSchoolName">Alderwood School</span></a>
+        <p id="footerTaglineEl">An independent K&ndash;12 school on fourteen wooded acres in Marion Falls, educating students since 1974.</p>
+      </div>
+      <div class="footer-col"><h5>Explore</h5><a href="#about">About</a><a href="#academics">Academics</a><a href="#admissions">Admissions</a><a href="#faculty">Faculty</a></div>
+      <div class="footer-col"><h5>Community</h5><a href="#gallery">Gallery</a><a href="#notices">Notices</a><a href="#events">Events</a><a href="#schoolcalendar">School Calendar</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><h5>Reach us</h5><span id="footerPhone">(555) 214-0388</span><span id="footerEmail">admissions@alderwood.edu</span><span id="footerAddress">Marion Falls</span></div>
+      <div class="footer-col footer-map-col">
+        <h5>Find us</h5>
+        <div class="footer-map-box">
+          <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice"><rect width="220" height="150" fill="#124a68"/><circle cx="110" cy="75" r="55" fill="none" stroke="#f2a541" stroke-width="1" opacity="0.5"/><circle cx="110" cy="75" r="36" fill="none" stroke="#eaf3fb" stroke-width="1" opacity="0.35"/><circle cx="110" cy="75" r="5" fill="#f2a541"/></svg>
+          <span id="footerMapAddress">418 Alderwood Lane, Marion Falls</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> <span id="footerCopyName">Alderwood School</span>. All rights reserved.</span>
+      <a href="#" onclick="goToAdmin();return false;">Website Login</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ============ END PUBLIC SITE ============ -->
+
+
+<!-- ============ ADMIN ============ -->
+<div id="admin-view">
+
+  <div class="admin-login" id="adminLoginScreen">
+    <div class="admin-login-card">
+      <span class="ringmark" id="loginScreenRingmark" style="display:none;"></span>
+      <h2>Website Login</h2>
+      <p class="sub">Sign in to manage notices, events, faculty, and admissions inquiries.</p>
+      <form onsubmit="return adminLogin(event)">
+        <div class="field"><label for="adminPass">Password</label><input id="adminPass" type="password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Sign in</button>
+        <p class="admin-error" id="adminLoginError">Incorrect password. Try again.</p>
+      </form>
+      <p class="admin-hint">Demo password: <b>alderwood2026</b> &mdash; this is a client-side demo login only. A real deployment needs server-side authentication.</p>
+      <button class="btn btn-ghost" style="margin-top:18px;" onclick="backToSite()">&larr; Back to school site</button>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="adminShell" style="display:none;">
+    <aside class="admin-side">
+      <a href="#" class="brand" onclick="backToSite();return false;">
+        <span class="ringmark" id="sidebarRingmark" style="display:none;"></span>
+        <span class="brand-name"><span id="adminSidebarName">Alderwood</span> <small>Website Login</small></span>
+      </a>
+      <div class="admin-nav" id="adminNav">
+        <button data-tab="overview" class="active" onclick="showAdminTab('overview')">Overview</button>
+        <button data-tab="slider" onclick="showAdminTab('slider')">Homepage slider</button>
+        <button data-tab="bscalendar" onclick="showAdminTab('bscalendar')">School Calendar</button>
+        <button data-tab="notices" onclick="showAdminTab('notices')">Notices</button>
+        <button data-tab="events" onclick="showAdminTab('events')">Events</button>
+        <button data-tab="faculty" onclick="showAdminTab('faculty')">Faculty</button>
+        <button data-tab="gallery" onclick="showAdminTab('gallery')">Gallery</button>
+        <button data-tab="admissions" onclick="showAdminTab('admissions')">Admissions inquiries</button>
+        <button data-tab="settings" onclick="showAdminTab('settings')">Site settings</button>
+      </div>
+      <div class="admin-side-bottom">
+        <button onclick="backToSite()">View live site</button>
+        <button onclick="adminLogout()">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <!-- OVERVIEW -->
+      <div class="admin-tab" data-tab-panel="overview">
+        <div class="admin-topbar"><div><h2>Overview</h2><p>A quick snapshot of what's on the site right now.</p></div></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Newest admissions inquiries</h3><button class="btn btn-outline btn-sm" onclick="showAdminTab('admissions')">View all</button></div>
+          <table class="admin-table" id="overviewAdmTable"><thead><tr><th>Family</th><th>Grade</th><th>Submitted</th><th>Status</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+
+      <!-- NEPALI CALENDAR -->
+      <div class="admin-tab" data-tab-panel="bscalendar" style="display:none;">
+        <div class="admin-topbar"><div><h2>School Calendar (B.S.)</h2><p>Set holidays, exams, and events on the Nepali calendar shown on the public site.</p></div><button class="btn btn-primary" onclick="openBsEventModal()">+ New entry</button></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Browse month</h3>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <button class="btn btn-outline btn-sm" onclick="adminBsChangeMonth(-1)">&larr; Prev</button>
+              <span class="mono" id="adminBsMonthLabel" style="min-width:150px;text-align:center;font-weight:600;"></span>
+              <button class="btn btn-outline btn-sm" onclick="adminBsChangeMonth(1)">Next &rarr;</button>
+              <button class="btn btn-outline btn-sm" onclick="openSetTodayModal()">Mark this as today</button>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;" id="adminBsTodayLabel"></p>
+          <div class="bscal-grid" id="adminBscalGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Configure days per month for <span id="monthLenYearLabel" class="mono"></span></h3>
+            <button class="btn btn-outline btn-sm" onclick="saveMonthLengths()">Save lengths</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;">Nepali month lengths vary slightly year to year. Adjust these to match your official school Patro if needed &mdash; defaults are a typical approximation.</p>
+          <div class="admin-form-grid" id="monthLenInputs" style="grid-template-columns:repeat(4,1fr);"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>All entries</h3>
+            <select class="admin-select" id="bsFilterType" onchange="renderBsEventsTable()">
+              <option value="">All types</option>
+              <option>Holiday</option><option>Exam</option><option>Event</option><option>Other</option>
+            </select>
+          </div>
+          <table class="admin-table"><thead><tr><th>Nepali date</th><th>Title</th><th>Type</th><th>Note</th><th></th></tr></thead><tbody id="bsEventsTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- HOMEPAGE SLIDER -->
+      <div class="admin-tab" data-tab-panel="slider" style="display:none;">
+        <div class="admin-topbar"><div><h2>Homepage slider</h2><p>These slides rotate at the top of the home page, above the notice ticker.</p></div><button class="btn btn-primary" onclick="openSlideModal()">+ New slide</button></div>
+        <div class="panel"><table class="admin-table"><thead><tr><th>Order</th><th>Slide</th><th>Call to action</th><th>Accent / Photo</th><th></th></tr></thead><tbody id="slidesTableBody"></tbody></table></div>
+      </div>
+
+      <!-- NOTICES -->
+      <div class="admin-tab" data-tab-panel="notices" style="display:none;">
+        <div class="admin-topbar"><div><h2>Notices</h2><p>These appear on the public Notices section and the homepage ticker.</p></div><button class="btn btn-primary" onclick="openNoticeModal()">+ New notice</button></div>
+        <div class="panel"><table class="admin-table"><thead><tr><th>Title</th><th>Category</th><th>Date</th><th></th></tr></thead><tbody id="noticesTableBody"></tbody></table></div>
+      </div>
+
+      <!-- EVENTS -->
+      <div class="admin-tab" data-tab-panel="events" style="display:none;">
+        <div class="admin-topbar"><div><h2>Events</h2><p>Shown in the public Events list, soonest first.</p></div><button class="btn btn-primary" onclick="openEventModal()">+ New event</button></div>
+        <div class="panel"><table class="admin-table"><thead><tr><th>Event</th><th>Date</th><th>Location</th><th></th></tr></thead><tbody id="eventsTableBody"></tbody></table></div>
+      </div>
+
+      <!-- FACULTY -->
+      <div class="admin-tab" data-tab-panel="faculty" style="display:none;">
+        <div class="admin-topbar"><div><h2>Faculty</h2><p>Manage the profiles shown on the public Faculty section.</p></div><button class="btn btn-primary" onclick="openFacultyModal()">+ New profile</button></div>
+        <div class="panel"><table class="admin-table"><thead><tr><th>Name</th><th>Subject</th><th>Band</th><th></th></tr></thead><tbody id="facultyTableBody"></tbody></table></div>
+      </div>
+
+      <!-- GALLERY -->
+      <div class="admin-tab" data-tab-panel="gallery" style="display:none;">
+        <div class="admin-topbar"><div><h2>Gallery</h2><p>Each tile is a colored panel with a caption &mdash; no image upload needed.</p></div><button class="btn btn-primary" onclick="openGalleryModal()">+ New tile</button></div>
+        <div class="panel"><table class="admin-table"><thead><tr><th>Caption</th><th>Color / Photo</th><th></th></tr></thead><tbody id="galleryTableBody"></tbody></table></div>
+      </div>
+
+      <!-- ADMISSIONS -->
+      <div class="admin-tab" data-tab-panel="admissions" style="display:none;">
+        <div class="admin-topbar">
+          <div><h2>Admissions inquiries</h2><p>Submissions from the public admissions form. Visible to anyone using this staff portal.</p></div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="printSelectedAdmissions()">Print selected</button>
+            <button class="btn btn-outline btn-sm" onclick="printAllAdmissions()">Print all</button>
+          </div>
+        </div>
+        <div class="panel"><table class="admin-table"><thead><tr><th><input type="checkbox" id="admSelectAll" onchange="toggleAllAdmissionChecks(this)"></th><th>Ref ID</th><th>Family</th><th>Contact</th><th>Grade</th><th>Note</th><th>Submitted</th><th>Status</th><th></th></tr></thead><tbody id="admissionsTableBody"></tbody></table></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-tab" data-tab-panel="settings" style="display:none;">
+        <div class="admin-topbar"><div><h2>Site settings</h2><p>Every section of the public site is edited here. Changes publish immediately.</p></div><button class="btn btn-primary" onclick="saveSettings()">Save all changes</button></div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Branding</h3></div>
+          <div class="admin-form-grid">
+            <div class="field"><label>School name</label><input id="setSchoolName"></div>
+            <div class="field"><label>Founding year</label><input id="setEstYear"></div>
+            <div class="field" style="grid-column:1/-1;"><label>Grade range (nav tagline)</label><input id="setGradeRange" placeholder="e.g. K–12"></div>
+          </div>
+          <div class="field" style="margin-top:6px;">
+            <label>School logo (optional)</label>
+            <input type="file" accept="image/*" id="setLogoFile" onchange="handleLogoUpload(event)">
+            <div id="logoPreviewWrap" style="margin-top:10px;display:none;">
+              <img id="logoPreview" style="max-width:120px;max-height:64px;width:auto;height:auto;object-fit:contain;border:1px solid var(--line);background:#fff;padding:6px;border-radius:6px;">
+              <button type="button" class="btn btn-outline btn-sm" style="margin-left:10px;" onclick="clearLogo()">Remove logo</button>
+            </div>
+            <p style="font-size:12px;color:var(--bark-2);margin-top:6px;">If no logo is uploaded, the default ring mark is used everywhere.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Login menu &mdash; custom links</h3></div>
+          <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;">The Login menu in the site header always shows "Website Login." Add extra links (parent portal, alumni page, external forms, etc.) that will appear underneath it.</p>
+          <div class="admin-form-grid" style="grid-template-columns:1fr 1fr auto;align-items:end;">
+            <div class="field"><label>Link label</label><input id="newLinkLabel" placeholder="e.g. Parent Portal"></div>
+            <div class="field"><label>Link URL</label><input id="newLinkUrl" placeholder="https:// or #section"></div>
+            <div class="field"><button class="btn btn-primary" onclick="addCustomLink()">Add link</button></div>
+          </div>
+          <table class="admin-table"><thead><tr><th>Label</th><th>URL</th><th></th></tr></thead><tbody id="customLinksTableBody"></tbody></table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Homepage statistics</h3></div>
+          <div class="admin-form-grid">
+            <div class="field"><label>Stat 1 value</label><input id="setStat1Value"></div>
+            <div class="field"><label>Stat 1 label</label><input id="setStat1Label"></div>
+            <div class="field"><label>Stat 2 value</label><input id="setStat2Value"></div>
+            <div class="field"><label>Stat 2 label</label><input id="setStat2Label"></div>
+            <div class="field"><label>Stat 3 value</label><input id="setStat3Value"></div>
+            <div class="field"><label>Stat 3 label</label><input id="setStat3Label"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>About section</h3></div>
+          <div class="field"><label>Heading</label><input id="setAboutHeading"></div>
+          <div class="field"><label>Body paragraph</label><textarea id="setAboutBody"></textarea></div>
+          <div class="admin-form-grid">
+            <div class="field"><label>Value card 1 &mdash; title</label><input id="setValue1Title"></div>
+            <div class="field"><label>Value card 1 &mdash; description</label><input id="setValue1Desc"></div>
+            <div class="field"><label>Value card 2 &mdash; title</label><input id="setValue2Title"></div>
+            <div class="field"><label>Value card 2 &mdash; description</label><input id="setValue2Desc"></div>
+            <div class="field"><label>Value card 3 &mdash; title</label><input id="setValue3Title"></div>
+            <div class="field"><label>Value card 3 &mdash; description</label><input id="setValue3Desc"></div>
+            <div class="field"><label>Value card 4 &mdash; title</label><input id="setValue4Title"></div>
+            <div class="field"><label>Value card 4 &mdash; description</label><input id="setValue4Desc"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Head of school message</h3></div>
+          <div class="admin-form-grid">
+            <div class="field"><label>Name</label><input id="setPrincipalName"></div>
+            <div class="field"><label>Quote</label><textarea id="setPrincipalMsg"></textarea></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Applicant status messages</h3></div>
+          <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;">Shown automatically when a family checks their application status. Use <span class="mono">{parent}</span>, <span class="mono">{child}</span>, and <span class="mono">{grade}</span> as placeholders.</p>
+          <div class="field"><label>On submission (status: New)</label><textarea id="setMsgSubmitted"></textarea></div>
+          <div class="field"><label>Under review</label><textarea id="setMsgReviewed"></textarea></div>
+          <div class="field"><label>Approved</label><textarea id="setMsgApproved"></textarea></div>
+          <div class="field"><label>Declined</label><textarea id="setMsgRejected"></textarea></div>
+          <p style="font-size:12px;color:var(--bark-2);">Note: this site has no email server, so nothing is actually emailed or texted. Families see their current status by entering their reference ID in the "Check your application status" box on the Admissions page &mdash; which always reflects whatever status you set below in Admissions inquiries.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Academics &mdash; growth bands</h3></div>
+          <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:14px;">One bullet per line for each band's highlight list.</p>
+          <div id="bandSettingsWrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Contact &amp; footer</h3></div>
+          <div class="admin-form-grid">
+            <div class="field"><label>Phone</label><input id="setPhone"></div>
+            <div class="field"><label>Email</label><input id="setEmail"></div>
+            <div class="field" style="grid-column:1/-1;"><label>Address</label><input id="setAddress"></div>
+            <div class="field" style="grid-column:1/-1;"><label>Office hours</label><input id="setOfficeHours"></div>
+            <div class="field" style="grid-column:1/-1;"><label>Footer tagline</label><textarea id="setFooterTagline"></textarea></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveSettings()">Save all changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* =========================================================
+   STORAGE HELPERS
+   All content collections are stored SHARED (visible to
+   anyone using this artifact) so admin edits show up on the
+   public site for every visitor, and admissions inquiries
+   submitted publicly show up in the admin panel.
+========================================================= */
+const SHARED = true;
+
+async function storeGet(key, fallback){
+  try{
+    const res = await window.storage.get(key, SHARED);
+    return res ? JSON.parse(res.value) : fallback;
+  }catch(e){
+    return fallback;
+  }
+}
+async function storeSet(key, value){
+  try{
+    await window.storage.set(key, JSON.stringify(value), SHARED);
+    return true;
+  }catch(e){
+    console.error('Storage error', e);
+    return false;
+  }
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+/* =========================================================
+   PHOTO UPLOAD — reads a local image, downsizes it on a canvas,
+   and returns a compressed JPEG data URI so it can be stored as
+   plain text (window.storage only accepts text/JSON values).
+========================================================= */
+function fileToCompressedDataUrl(file, maxDim, quality, format){
+  maxDim = maxDim || 1100; quality = quality || 0.82; format = format || 'image/jpeg';
+  return new Promise((resolve, reject)=>{
+    if(!file || !file.type.startsWith('image/')) return reject(new Error('Not an image'));
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if(w > maxDim || h > maxDim){
+          if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL(format, quality));
+      };
+      img.onerror = () => reject(new Error('Could not load image'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Could not read file'));
+    reader.readAsDataURL(file);
+  });
+}
+let modalImageData = '';
+function handleModalImageUpload(event, kind){
+  const file = event.target.files[0];
+  if(!file) return;
+  toast('Processing photo…');
+  fileToCompressedDataUrl(file).then(dataUrl=>{
+    modalImageData = dataUrl;
+    const preview = document.getElementById(kind === 'gallery' ? 'mGalleryPreview' : 'mSlidePreview');
+    const wrap = document.getElementById(kind === 'gallery' ? 'mGalleryPreviewWrap' : 'mSlidePreviewWrap');
+    if(preview){ preview.src = dataUrl; wrap.style.display = 'block'; }
+    toast('Photo ready — remember to save');
+  }).catch(()=> toast('Could not read that image file'));
+}
+function clearModalImage(kind){
+  modalImageData = '';
+  const wrap = document.getElementById(kind === 'gallery' ? 'mGalleryPreviewWrap' : 'mSlidePreviewWrap');
+  if(wrap) wrap.style.display = 'none';
+}
+
+/* ---- School logo ---- */
+async function handleLogoUpload(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  toast('Processing logo…');
+  try{
+    const dataUrl = await fileToCompressedDataUrl(file, 400, 0.9, 'image/png');
+    settings.logoImage = dataUrl;
+    await persistAll();
+    renderLogoEverywhere();
+    const preview = document.getElementById('logoPreview');
+    const wrap = document.getElementById('logoPreviewWrap');
+    if(preview){ preview.src = dataUrl; wrap.style.display = 'block'; }
+    toast('Logo updated');
+  }catch(e){ toast('Could not read that image file'); }
+}
+async function clearLogo(){
+  settings.logoImage = '';
+  await persistAll();
+  renderLogoEverywhere();
+  document.getElementById('logoPreviewWrap').style.display = 'none';
+}
+
+/* ---- Login menu custom links ---- */
+function renderCustomLinksTable(){
+  const tbody = document.getElementById('customLinksTableBody');
+  if(!tbody) return;
+  tbody.innerHTML = customLinks.map(l=>`
+    <tr>
+      <td><b>${escapeHtml(l.label)}</b></td>
+      <td class="mono" style="word-break:break-all;">${escapeHtml(l.url)}</td>
+      <td class="row-actions"><button class="btn btn-danger btn-sm" onclick="deleteItem('customLinks','${l.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="3" class="admin-empty">No extra links yet.</td></tr>`;
+}
+async function addCustomLink(){
+  const label = document.getElementById('newLinkLabel').value.trim();
+  const url = document.getElementById('newLinkUrl').value.trim();
+  if(!label || !url) return toast('Both a label and a URL are needed');
+  customLinks.push({id:uid(), label, url});
+  await persistAll();
+  document.getElementById('newLinkLabel').value = '';
+  document.getElementById('newLinkUrl').value = '';
+  renderCustomLinksTable();
+  renderLoginMenu();
+  toast('Link added to the Login menu');
+}
+
+/* =========================================================
+   SEED DATA
+========================================================= */
+const SEED_NOTICES = [
+  {id:uid(), title:'Fall term begins September 3rd', body:'Classes resume for all grades at 8:15am. Buses run on the regular fall schedule starting day one.', date:'2026-08-20', category:'Calendar'},
+  {id:uid(), title:'New after-school robotics club', body:'Open to Grades 6-8, meeting Tuesdays in the Innovation Lab starting next month.', date:'2026-08-05', category:'Activities'},
+  {id:uid(), title:'Picture day rescheduled', body:'Individual and class photos moved to the 12th due to the field trip conflict.', date:'2026-07-28', category:'Reminder'},
+];
+const SEED_EVENTS = [
+  {id:uid(), title:'Fall Open House', date:'2026-09-12', time:'9:00 AM', location:'Main Hall', desc:'Tour the campus and meet teachers across all three grade bands.'},
+  {id:uid(), title:'Harvest Festival', date:'2026-10-03', time:'4:00 PM', location:'Garden Field', desc:'Community fair with food, games, and student-grown produce.'},
+  {id:uid(), title:'Winter Concert', date:'2026-12-11', time:'6:30 PM', location:'Auditorium', desc:'Band, choir, and strings ensembles from every grade perform.'},
+];
+const SEED_FACULTY = [
+  {id:uid(), name:'Miriam Okafor', subject:'Head of School', band:'All bands', bio:'20 years in independent school leadership; teaches a senior seminar each spring.', color:'#1c6ea4'},
+  {id:uid(), name:'Daniel Reyes', subject:'Mathematics', band:'Upper School', bio:'Leads the AP Calculus and Statistics sequence and coaches the Math Olympiad team.', color:'#2f9bb0'},
+  {id:uid(), name:'Priya Nair', subject:'Literature', band:'Middle School', bio:'Runs the Grade 7 research paper program and the after-school writing workshop.', color:'#f2a541'},
+  {id:uid(), name:'Tomas Berg', subject:'Science', band:'Lower School', bio:'Built the outdoor classroom curriculum used across Kindergarten through Grade 5.', color:'#a3452b'},
+];
+const SEED_GALLERY = [
+  {id:uid(), caption:'Outdoor classroom, Grade 3', color:'#2f9bb0'},
+  {id:uid(), caption:'Robotics lab build day', color:'#f2a541'},
+  {id:uid(), caption:'Spring garden harvest', color:'#3a6f92'},
+  {id:uid(), caption:'Winter concert rehearsal', color:'#1c6ea4'},
+  {id:uid(), caption:'Senior thesis presentations', color:'#a3452b'},
+  {id:uid(), caption:'Field day, Lower School', color:'#8fcfe0'},
+];
+const SEED_SLIDES = [
+  {id:uid(), eyebrow:'Independent day school &middot; K&ndash;12', headline:'Grow deep.', emphasis:'Reach far.', subtitle:"Alderwood School gives every student the roots of a rigorous education and the room to branch into what they love — from robotics to rhetoric to the relay team.", ctaText:'Begin an application', ctaLink:'#admissions', accent:'gold'},
+  {id:uid(), eyebrow:'Now enrolling', headline:'Open house,', emphasis:'September 12', subtitle:"Tour the campus, meet teachers in your child's grade band, and sit in on a full day of classes.", ctaText:'Reserve your spot', ctaLink:'#admissions', accent:'teal'},
+  {id:uid(), eyebrow:'14 wooded acres', headline:'Learning that', emphasis:'goes outside', subtitle:"From the garden to the outdoor classroom, every grade spends real time each week working with their hands.", ctaText:'See the campus', ctaLink:'#about', accent:'blue'},
+  {id:uid(), eyebrow:'College preparatory', headline:'14 AP courses.', emphasis:'One senior thesis.', subtitle:"Our Upper School pairs a rigorous course load with dedicated college counseling starting in Grade 10.", ctaText:'Explore academics', ctaLink:'#academics', accent:'navy'},
+];
+const SEED_SETTINGS = {
+  schoolName:'Alderwood School',
+  logoImage:'',
+  estYear:'1974',
+  gradeRange:'K–12',
+  phone:'(555) 214-0388',
+  email:'admissions@alderwood.edu',
+  address:'418 Alderwood Lane, Marion Falls',
+  officeHours:'Weekdays, 8:00am – 4:30pm',
+  footerTagline:'An independent K–12 school on fourteen wooded acres in Marion Falls, educating students since 1974.',
+  msgSubmitted:'Thank you {parent} — your admission inquiry for {child} ({grade}) has been submitted successfully. Our admissions office will review it shortly.',
+  msgReviewed:'Hello {parent}, your admission inquiry for {child} ({grade}) is currently under review by our admissions committee. We will follow up soon.',
+  msgApproved:'Congratulations {parent}! We are pleased to let you know that {child}\u2019s application ({grade}) has been approved. Our admissions office will be in touch with next steps.',
+  msgRejected:'Dear {parent}, thank you for your interest in Alderwood School. After review, we are unable to offer admission for {child} ({grade}) at this time.',
+  principalName:'Dr. Miriam Okafor',
+  principalMsg:"We don't measure a class by how quiet it is, but by how many good questions get asked in it. That's the standard we hold ourselves to, every day.",
+  heroStat1Value:'612', heroStat1Label:'STUDENTS ENROLLED',
+  heroStat2Value:'9:1', heroStat2Label:'STUDENT–TEACHER RATIO',
+  heroStat3Value:'52', heroStat3Label:'YEARS OF ALDERWOOD',
+  aboutHeading:'An education built like a tree grows',
+  aboutBody:'Every ring in a tree marks a year of growth shaped by its conditions — sun, drought, storm. We think of school the same way: each grade should leave a visible, honest mark on who a student is becoming. Since 1974, Alderwood has combined a demanding academic core with the freedom to explore art, athletics, and independent inquiry.',
+  value1Title:'Rigor with room to breathe', value1Desc:'Small classes and a full academic core, balanced with open blocks for projects, clubs, and rest.',
+  value2Title:'Character, named plainly', value2Desc:'We teach honesty, curiosity, and resilience directly — not as slogans, but as skills we practice.',
+  value3Title:'Teachers who stay', value3Desc:'Average faculty tenure of 11 years. Students are known by name, not by ID number.',
+  value4Title:'A campus built for outdoors', value4Desc:'Fourteen wooded acres, an outdoor classroom, and a working garden used across every grade.',
+  band1Badge:'Rings 1–5', band1Title:'Lower School', band1Grade:'Kindergarten – Grade 5',
+  band1Desc:'Foundational literacy and number sense, taught through hands-on inquiry and daily outdoor time.',
+  band1Bullets:'Phonics-based reading & writing workshop\nMath built on manipulatives, not worksheets\nDaily outdoor classroom block',
+  band2Badge:'Rings 6–8', band2Title:'Middle School', band2Grade:'Grade 6 – Grade 8',
+  band2Desc:'Students choose electives for the first time and take on longer, self-directed projects.',
+  band2Bullets:'Elective wheel: robotics, ceramics, debate\nFirst research paper & capstone project\nAdvisory groups of 8 students',
+  band3Badge:'Rings 9–12', band3Title:'Upper School', band3Grade:'Grade 9 – Grade 12',
+  band3Desc:'A full college-preparatory course load alongside AP electives and a required senior thesis.',
+  band3Bullets:'14 Advanced Placement courses offered\nRequired senior capstone thesis\nDedicated college counseling from Grade 10',
+};
+
+/* ---- Nepali (Bikram Sambat) calendar ----
+   Real B.S. month lengths vary slightly year to year. Rather than hardcode
+   historical tables that could be subtly wrong, we use a typical default
+   pattern (summing to 365 days) and let staff fine-tune the days-per-month
+   for any given year in the admin panel to match their official school Patro. */
+const NEPALI_MONTHS = ['Baishakh','Jestha','Ashadh','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+const DEFAULT_BS_MONTH_LENGTHS = [31,31,32,32,31,30,30,29,29,30,29,31];
+const DEVANAGARI_DIGITS = ['\u0966','\u0967','\u0968','\u0969','\u096a','\u096b','\u096c','\u096d','\u096e','\u096f'];
+function toDevanagari(num){ return String(num).split('').map(ch => /[0-9]/.test(ch) ? DEVANAGARI_DIGITS[+ch] : ch).join(''); }
+function estimateBsToday(){
+  // Nepali New Year (1 Baishakh) falls in mid-April. This gives a reasonable
+  // current B.S. year automatically; staff can correct the exact day (and
+  // set the tithi, which needs a real Patro to confirm) with the
+  // "Mark this as today" button in the admin panel.
+  const now = new Date();
+  const afterMidApril = (now.getMonth() > 3) || (now.getMonth() === 3 && now.getDate() >= 13);
+  return { year: now.getFullYear() + (afterMidApril ? 57 : 56), month: 1, day: 1, tithi: '' };
+}
+function seedBsEvents(baseYear){
+  return [
+    {id:uid(), title:'First Term Examinations', type:'Exam', bsYear:baseYear, bsMonth:6, bsDay:5, note:'Grades 3-12, regular block schedule.'},
+    {id:uid(), title:'Dashain Holiday', type:'Holiday', bsYear:baseYear, bsMonth:6, bsDay:20, note:'School closed for Dashain; sample date, confirm against your official Patro.'},
+    {id:uid(), title:'Tihar Holiday', type:'Holiday', bsYear:baseYear, bsMonth:7, bsDay:12, note:'School closed for Tihar; sample date, confirm against your official Patro.'},
+    {id:uid(), title:'Annual Sports Day', type:'Event', bsYear:baseYear, bsMonth:8, bsDay:10, note:'Inter-house competitions on the main field.'},
+    {id:uid(), title:'Final Examinations Begin', type:'Exam', bsYear:baseYear, bsMonth:12, bsDay:10, note:'All grade bands, end of academic year.'},
+  ];
+}
+
+let notices=[], events=[], faculty=[], gallery=[], admissions=[], settings={}, slides=[];
+let bsEvents=[], bsMonthLengths={}, customLinks=[];
+let publicBsYear, publicBsMonth, adminBsYear, adminBsMonth;
+let heroIndex = 0, heroTimer = null, heroActiveLayer = 'a';
+const SLIDE_ACCENTS = {
+  gold:  ['radial-gradient(circle at 15% 20%, rgba(242,165,65,0.35), transparent 55%)','radial-gradient(circle at 85% 80%, rgba(47,155,176,0.25), transparent 55%)'],
+  teal:  ['radial-gradient(circle at 20% 25%, rgba(47,155,176,0.38), transparent 55%)','radial-gradient(circle at 80% 75%, rgba(28,110,164,0.25), transparent 55%)'],
+  blue:  ['radial-gradient(circle at 18% 22%, rgba(28,110,164,0.38), transparent 55%)','radial-gradient(circle at 82% 78%, rgba(143,207,224,0.35), transparent 55%)'],
+  navy:  ['radial-gradient(circle at 16% 24%, rgba(14,42,67,0.32), transparent 55%)','radial-gradient(circle at 84% 76%, rgba(242,165,65,0.22), transparent 55%)'],
+};
+
+/* =========================================================
+   INIT
+   All collections live under ONE storage key so a page load is
+   a single read (and a save is a single write) instead of many
+   separate calls, which is what storage rate limits are keyed on.
+========================================================= */
+async function persistAll(){
+  return await storeSet('school:siteData', {
+    notices, events, faculty, gallery, admissions, settings,
+    slides, bsMonthLengths, bsEvents, customLinks
+  });
+}
+async function initData(){
+  let data = await storeGet('school:siteData', null);
+  let needsSave = false;
+
+  if(!data){
+    // One-time migration: earlier versions of this site stored each
+    // collection under its own key. Recover them if present instead of
+    // silently resetting to sample content.
+    const [oldNotices, oldEvents, oldFaculty, oldGallery, oldAdmissions, oldSettings, oldSlides, oldBsMonthLengths, oldBsEvents, oldCustomLinks] = await Promise.all([
+      storeGet('school:notices', null), storeGet('school:events', null), storeGet('school:faculty', null),
+      storeGet('school:gallery', null), storeGet('school:admissions', null), storeGet('school:settings', null),
+      storeGet('school:slides', null), storeGet('school:bsMonthLengths', null), storeGet('school:bsEvents', null),
+      storeGet('school:customLinks', null)
+    ]);
+    const hadOldData = oldNotices || oldEvents || oldFaculty || oldGallery || oldAdmissions || oldSettings || oldSlides;
+    if(hadOldData){
+      data = {
+        notices: oldNotices, events: oldEvents, faculty: oldFaculty, gallery: oldGallery,
+        admissions: oldAdmissions, settings: oldSettings, slides: oldSlides,
+        bsMonthLengths: oldBsMonthLengths, bsEvents: oldBsEvents, customLinks: oldCustomLinks
+      };
+    }
+    needsSave = true;
+  }
+
+  if(!data){
+    notices = SEED_NOTICES;
+    events = SEED_EVENTS;
+    faculty = SEED_FACULTY;
+    gallery = SEED_GALLERY;
+    admissions = [];
+    settings = {...SEED_SETTINGS, bsToday: estimateBsToday()};
+    slides = SEED_SLIDES;
+    bsMonthLengths = {};
+    bsEvents = seedBsEvents(settings.bsToday.year);
+    customLinks = [];
+  } else {
+    notices = (data.notices && data.notices.length) ? data.notices : SEED_NOTICES;
+    events = (data.events && data.events.length) ? data.events : SEED_EVENTS;
+    faculty = (data.faculty && data.faculty.length) ? data.faculty : SEED_FACULTY;
+    gallery = (data.gallery && data.gallery.length) ? data.gallery : SEED_GALLERY;
+    admissions = data.admissions || [];
+    settings = {...SEED_SETTINGS, ...(data.settings || {})};
+    slides = (data.slides && data.slides.length) ? data.slides : SEED_SLIDES;
+    bsMonthLengths = data.bsMonthLengths || {};
+    customLinks = data.customLinks || [];
+
+    if(!settings.bsToday){ settings.bsToday = estimateBsToday(); needsSave = true; }
+    bsEvents = (data.bsEvents && data.bsEvents.length) ? data.bsEvents : seedBsEvents(settings.bsToday.year);
+    if(!data.bsEvents) needsSave = true;
+
+    admissions.forEach(a=>{ if(!a.refId){ a.refId = uid().slice(-6).toUpperCase(); needsSave = true; } });
+
+    if(JSON.stringify({...SEED_SETTINGS, ...(data.settings||{})}) !== JSON.stringify(data.settings||{})) needsSave = true;
+  }
+
+  if(needsSave) await persistAll();
+
+  publicBsYear = settings.bsToday.year; publicBsMonth = settings.bsToday.month;
+  adminBsYear = settings.bsToday.year; adminBsMonth = settings.bsToday.month;
+
+  renderPublicSite();
+  initHeroSlider();
+  renderPublicBsCalendar();
+  startTopbarClock();
+}
+
+/* =========================================================
+   PUBLIC SITE RENDER
+========================================================= */
+function fmtDate(iso){
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-US',{month:'short', day:'numeric'});
+}
+function fmtDateFull(iso){
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'});
+}
+
+function renderPublicSite(){
+  // ticker
+  const sortedNotices = [...notices].sort((a,b)=> b.date.localeCompare(a.date));
+  document.getElementById('tickerTrack').innerHTML = [...sortedNotices,...sortedNotices].map(n=>
+    `<span><b>${n.category}</b>${escapeHtml(n.title)}</span>`).join('');
+
+  // notices list
+  document.getElementById('noticesList').innerHTML = sortedNotices.map(n=>`
+    <div class="notice-item">
+      <div class="notice-date">${fmtDate(n.date)}</div>
+      <div class="notice-body">
+        <span class="tag">${escapeHtml(n.category)}</span>
+        <h4>${escapeHtml(n.title)}</h4>
+        <p>${escapeHtml(n.body)}</p>
+      </div>
+    </div>`).join('') || '<p style="color:var(--bark-2);padding:20px 0;">No notices posted yet.</p>';
+
+  // events list
+  const sortedEvents = [...events].sort((a,b)=> a.date.localeCompare(b.date));
+  document.getElementById('eventsList').innerHTML = sortedEvents.map(e=>{
+    const d = new Date(e.date+'T00:00:00');
+    return `<div class="event-card">
+      <div class="event-date-box"><span class="d">${d.getDate()}</span><span class="m">${d.toLocaleDateString('en-US',{month:'short'})}</span></div>
+      <div><h4>${escapeHtml(e.title)}</h4><span class="meta">${e.time} &middot; ${escapeHtml(e.location)}</span><p style="font-size:13px;color:var(--bark-2);margin-top:6px;">${escapeHtml(e.desc)}</p></div>
+    </div>`;
+  }).join('') || '<p style="color:var(--bark-2);">No events scheduled yet.</p>';
+
+  // faculty
+  document.getElementById('facultyGrid').innerHTML = faculty.map(f=>{
+    const initials = f.name.split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="fac-card">
+      <div class="fac-avatar" style="background:${f.color}">${initials}</div>
+      <h4>${escapeHtml(f.name)}</h4>
+      <span class="subj">${escapeHtml(f.subject)} &middot; ${escapeHtml(f.band)}</span>
+      <p class="bio">${escapeHtml(f.bio)}</p>
+    </div>`;
+  }).join('') || '<p style="color:var(--bark-2);">No faculty profiles yet.</p>';
+
+  // gallery
+  document.getElementById('galleryGrid').innerHTML = gallery.map(g=>{
+    const bgStyle = g.image ? `background-image:url('${g.image}');background-size:cover;background-position:center;` : `background:${g.color};`;
+    const deco = g.image ? '' : `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice"><circle cx="160" cy="20" r="70" fill="rgba(255,255,255,0.08)"/><circle cx="30" cy="140" r="90" fill="rgba(0,0,0,0.12)"/></svg>`;
+    return `<div class="g-item" style="${bgStyle}">${deco}<span>${escapeHtml(g.caption)}</span></div>`;
+  }).join('') || '<p style="color:var(--bark-2);">No gallery items yet.</p>';
+
+  // settings-driven text
+  document.title = settings.schoolName;
+  document.getElementById('navSchoolName').textContent = settings.schoolName;
+  document.getElementById('navTagline').innerHTML = 'Est. ' + escapeHtml(settings.estYear) + ' &middot; Grades ' + settings.gradeRange;
+  document.getElementById('footerSchoolName').textContent = settings.schoolName;
+  document.getElementById('footerCopyName').textContent = settings.schoolName;
+  document.getElementById('footerTaglineEl').innerHTML = settings.footerTagline;
+  const sidebarName = document.getElementById('adminSidebarName');
+  if(sidebarName) sidebarName.textContent = settings.schoolName.split(' ')[0];
+
+  renderLogoEverywhere();
+  renderLoginMenu();
+
+  document.getElementById('heroStatsContainer').innerHTML = [1,2,3].map(i=>
+    `<div class="hero-stat"><b>${escapeHtml(settings['heroStat'+i+'Value'])}</b><span>${settings['heroStat'+i+'Label']}</span></div>`).join('');
+
+  document.getElementById('aboutHeadingEl').textContent = settings.aboutHeading;
+  document.getElementById('aboutBodyEl').textContent = settings.aboutBody;
+  document.getElementById('valueListContainer').innerHTML = [1,2,3,4].map(i=>
+    `<div class="value-card"><h4>${escapeHtml(settings['value'+i+'Title'])}</h4><p>${escapeHtml(settings['value'+i+'Desc'])}</p></div>`).join('');
+
+  document.getElementById('ringsBandsContainer').innerHTML = [1,2,3].map(i=>{
+    const bullets = (settings['band'+i+'Bullets']||'').split('\n').filter(b=>b.trim());
+    return `<div class="band-card">
+      <div class="band-top"><span class="band-badge">${settings['band'+i+'Badge']}</span></div>
+      <h3>${escapeHtml(settings['band'+i+'Title'])}</h3>
+      <span class="grade">${settings['band'+i+'Grade']}</span>
+      <p class="desc">${escapeHtml(settings['band'+i+'Desc'])}</p>
+      <ul class="band-list">${bullets.map(b=>`<li>${escapeHtml(b)}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+
+  document.getElementById('contactAddress').textContent = settings.address;
+  document.getElementById('contactPhone').textContent = settings.phone;
+  document.getElementById('contactEmail').textContent = settings.email;
+  document.getElementById('contactHours').innerHTML = settings.officeHours;
+  document.getElementById('footerAddress').textContent = settings.address;
+  document.getElementById('footerMapAddress').textContent = settings.address;
+  document.getElementById('footerPhone').textContent = settings.phone;
+  document.getElementById('footerEmail').textContent = settings.email;
+  document.getElementById('principalName').textContent = settings.principalName;
+  document.getElementById('principalMsg').textContent = '\u201c' + settings.principalMsg + '\u201d';
+  document.getElementById('year').textContent = new Date().getFullYear();
+}
+
+function renderLogoEverywhere(){
+  const ids = ['navRingmark','footerRingmark','loginScreenRingmark','sidebarRingmark'];
+  ids.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(settings.logoImage){
+      el.style.display = 'inline-flex';
+      el.innerHTML = `<img src="${settings.logoImage}" alt="${escapeHtml(settings.schoolName)} logo">`;
+    } else {
+      el.style.display = 'none';
+      el.innerHTML = '';
+    }
+  });
+}
+function renderLoginMenu(){
+  const el = document.getElementById('loginNavCustomLinks');
+  if(!el) return;
+  if(!customLinks.length){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="divider"></div>' + customLinks.map(l=>
+    `<a href="${sanitizeLink(l.url)}" target="${l.url.startsWith('http')?'_blank':'_self'}" rel="noopener" onclick="closeLoginNav()">${escapeHtml(l.label)}</a>`).join('');
+}
+
+function escapeHtml(str){
+  return (str||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* =========================================================
+   HOME PAGE HERO SLIDER
+========================================================= */
+function initHeroSlider(){
+  if(!slides.length) return;
+  heroIndex = 0;
+  renderHeroDots();
+  showHeroSlide(0, true);
+  startHeroAutoplay();
+  const section = document.getElementById('heroSection');
+  section.addEventListener('mouseenter', stopHeroAutoplay);
+  section.addEventListener('mouseleave', startHeroAutoplay);
+  section.addEventListener('focusin', stopHeroAutoplay);
+  section.addEventListener('focusout', startHeroAutoplay);
+}
+function renderHeroDots(){
+  document.getElementById('heroDots').innerHTML = slides.map((s,i)=>
+    `<button class="${i===heroIndex?'active':''}" aria-label="Show slide ${i+1}" onclick="heroGoTo(${i})"></button>`).join('');
+}
+function showHeroSlide(i, first){
+  const s = slides[i];
+  if(!s) return;
+  document.getElementById('heroSlideContent').innerHTML = `
+    <div class="slide-inner">
+      <p class="eyebrow">${s.eyebrow}</p>
+      <h1>${escapeHtml(s.headline)}<br><em>${escapeHtml(s.emphasis)}</em></h1>
+      <p class="hero-sub">${escapeHtml(s.subtitle)}</p>
+      <div class="hero-ctas">
+        <a href="${sanitizeLink(s.ctaLink)}" class="btn btn-primary">${escapeHtml(s.ctaText)}</a>
+        <a href="#about" class="btn btn-outline">Explore the school</a>
+      </div>
+    </div>`;
+  const nextLayerId = heroActiveLayer === 'a' ? 'heroBlobB' : 'heroBlobA';
+  const prevLayerId = heroActiveLayer === 'a' ? 'heroBlobA' : 'heroBlobB';
+  const nextLayer = document.getElementById(nextLayerId);
+  const prevLayer = document.getElementById(prevLayerId);
+  if(s.image){
+    nextLayer.style.background = `linear-gradient(100deg, rgba(234,243,251,0.96) 0%, rgba(234,243,251,0.85) 35%, rgba(234,243,251,0.35) 65%, rgba(234,243,251,0.05) 100%), url('${s.image}') center/cover no-repeat`;
+    nextLayer.classList.add('has-image');
+  } else {
+    const bg = SLIDE_ACCENTS[s.accent] || SLIDE_ACCENTS.blue;
+    nextLayer.style.background = bg.join(',');
+    nextLayer.classList.remove('has-image');
+  }
+  if(first){
+    nextLayer.classList.add('active');
+  } else {
+    requestAnimationFrame(()=>{
+      nextLayer.classList.add('active');
+      prevLayer.classList.remove('active');
+    });
+  }
+  heroActiveLayer = heroActiveLayer === 'a' ? 'b' : 'a';
+}
+function sanitizeLink(link){
+  link = (link||'').trim();
+  if(link.startsWith('#') || link.startsWith('http://') || link.startsWith('https://')) return link;
+  return '#home';
+}
+function heroGoTo(i){
+  heroIndex = (i + slides.length) % slides.length;
+  showHeroSlide(heroIndex);
+  renderHeroDots();
+  restartHeroAutoplay();
+}
+function heroNext(){ heroGoTo(heroIndex + 1); }
+function heroPrev(){ heroGoTo(heroIndex - 1); }
+function startHeroAutoplay(){
+  stopHeroAutoplay();
+  if(slides.length < 2) return;
+  heroTimer = setInterval(()=>{ heroGoTo(heroIndex + 1); }, 6500);
+}
+function stopHeroAutoplay(){ if(heroTimer){ clearInterval(heroTimer); heroTimer = null; } }
+function restartHeroAutoplay(){ stopHeroAutoplay(); startHeroAutoplay(); }
+
+/* =========================================================
+   NEPALI (B.S.) CALENDAR — shared helpers + public render
+========================================================= */
+function getBsMonthLengths(year){ return bsMonthLengths[String(year)] || DEFAULT_BS_MONTH_LENGTHS; }
+function daysInBsMonth(year, month){ return getBsMonthLengths(year)[month-1]; }
+function bsOrdinal(y,m,d){ return y*400 + m*32 + d; }
+
+function buildBsCalendarGrid(year, month, containerId){
+  const totalDays = daysInBsMonth(year, month);
+  const today = settings.bsToday;
+  let html = '';
+  for(let d=1; d<=totalDays; d++){
+    const dow = (d-1) % 7; // simplified: months are assumed to start on Sunday
+    const isSat = dow === 6;
+    const isToday = today && today.year===year && today.month===month && today.day===d;
+    const dayEvents = bsEvents.filter(e=>e.bsYear===year && e.bsMonth===month && e.bsDay===d);
+    const types = [...new Set(dayEvents.map(e=>e.type.toLowerCase()))];
+    const dotsHtml = types.length ? `<div class="dots">${types.slice(0,4).map(t=>`<span class="dot ${t}"></span>`).join('')}</div>` : '';
+    const titleAttr = dayEvents.length ? ` title="${escapeHtml(dayEvents.map(e=>e.title).join(', '))}"` : '';
+    html += `<div class="bscal-cell ${isSat?'sat':''} ${isToday?'today':''}"${titleAttr}><span class="num">${toDevanagari(d)}</span>${dotsHtml}</div>`;
+  }
+  const el = document.getElementById(containerId);
+  if(el) el.innerHTML = html;
+}
+
+function renderPublicBsCalendar(){
+  if(publicBsYear === undefined) return;
+  document.getElementById('bscalMonthName').textContent = NEPALI_MONTHS[publicBsMonth-1];
+  document.getElementById('bscalYear').textContent = publicBsYear;
+  buildBsCalendarGrid(publicBsYear, publicBsMonth, 'bscalGrid');
+  const t = settings.bsToday;
+  const todayLabel = document.getElementById('bscalTodayLabel');
+  if(todayLabel){
+    todayLabel.textContent = t ? `Today: ${NEPALI_MONTHS[t.month-1]} ${t.day}, ${t.year} B.S.` : '';
+  }
+  const monthEvents = bsEvents.filter(e=>e.bsYear===publicBsYear && e.bsMonth===publicBsMonth).sort((a,b)=>a.bsDay-b.bsDay);
+  document.getElementById('bscalList').innerHTML = monthEvents.map(e=>`
+    <div class="bscal-item">
+      <div class="bday">${toDevanagari(e.bsDay)}</div>
+      <div><span class="tag">${escapeHtml(e.type)}</span><h4>${escapeHtml(e.title)}</h4>${e.note?`<p>${escapeHtml(e.note)}</p>`:''}</div>
+    </div>`).join('') || '<p style="color:var(--bark-2);font-size:13.5px;">Nothing scheduled this month yet.</p>';
+}
+function publicBsChangeMonth(delta){
+  publicBsMonth += delta;
+  if(publicBsMonth < 1){ publicBsMonth = 12; publicBsYear--; }
+  if(publicBsMonth > 12){ publicBsMonth = 1; publicBsYear++; }
+  renderPublicBsCalendar();
+}
+function publicBsJumpToday(){
+  const t = settings.bsToday;
+  if(!t) return;
+  publicBsYear = t.year; publicBsMonth = t.month;
+  renderPublicBsCalendar();
+}
+
+/* =========================================================
+   HEADER TOPBAR — Nepali date, live clock, tithi
+========================================================= */
+let topbarClockTimer = null;
+function renderTopbarClock(){
+  const t = settings.bsToday;
+  const dateEl = document.getElementById('topbarBsDate');
+  const tithiEl = document.getElementById('topbarTithi');
+  if(dateEl){
+    dateEl.textContent = t
+      ? `Today: ${NEPALI_MONTHS[t.month-1]} ${toDevanagari(t.day)}, ${t.year} B.S.`
+      : 'Today\u2019s Nepali date not set yet';
+  }
+  if(tithiEl){
+    tithiEl.textContent = (t && t.tithi) ? `Tithi: ${t.tithi}` : 'Tithi not set';
+  }
+  const clockEl = document.getElementById('topbarClock');
+  const now = new Date();
+  let h = now.getHours();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h === 0) h = 12;
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  const timeStr = `${h}:${m}:${s} ${ampm}`;
+  if(clockEl) clockEl.textContent = timeStr;
+
+  const bigDateEl = document.getElementById('bigBsDate');
+  const bigClockEl = document.getElementById('bigClock');
+  const bigTithiEl = document.getElementById('bigTithi');
+  if(bigDateEl) bigDateEl.textContent = t ? `${NEPALI_MONTHS[t.month-1]} ${toDevanagari(t.day)}, ${t.year}` : 'Not set yet';
+  if(bigClockEl) bigClockEl.textContent = timeStr;
+  if(bigTithiEl) bigTithiEl.textContent = (t && t.tithi) ? t.tithi : 'Not set yet';
+}
+function startTopbarClock(){
+  renderTopbarClock();
+  clearInterval(topbarClockTimer);
+  topbarClockTimer = setInterval(renderTopbarClock, 1000);
+}
+
+/* =========================================================
+   PUBLIC FORMS
+========================================================= */
+async function submitAdmission(e){
+  e.preventDefault();
+  const entry = {
+    id: uid(),
+    refId: uid().slice(-6).toUpperCase(),
+    parentName: document.getElementById('admName').value.trim(),
+    childName: document.getElementById('admChild').value.trim(),
+    email: document.getElementById('admEmail').value.trim(),
+    phone: document.getElementById('admPhone').value.trim(),
+    grade: document.getElementById('admGrade').value,
+    message: document.getElementById('admMsg').value.trim(),
+    date: new Date().toISOString().slice(0,10),
+    status: 'New'
+  };
+  admissions.unshift(entry);
+  const ok = await persistAll();
+  const msg = document.getElementById('admFormMsg');
+  msg.className = 'form-msg show ' + (ok ? 'ok' : 'err');
+  msg.innerHTML = ok
+    ? `${escapeHtml(settings.msgSubmitted)}<br><br><b>Your reference ID: ${entry.refId}</b> &mdash; save this to check your application status below.`
+    : "Something went wrong sending this. Please try again.";
+  if(ok){ document.getElementById('admissionForm').reset(); document.getElementById('statusRefInput').value = entry.refId; }
+  return false;
+}
+
+function fillTemplate(tpl, entry){
+  return tpl.replace(/\{parent\}/g, entry.parentName).replace(/\{child\}/g, entry.childName).replace(/\{grade\}/g, entry.grade);
+}
+function checkAdmissionStatus(e){
+  e.preventDefault();
+  const ref = document.getElementById('statusRefInput').value.trim().toUpperCase();
+  const box = document.getElementById('statusResultBox');
+  const entry = admissions.find(a=>a.refId === ref);
+  if(!entry){
+    box.className = 'form-msg show err';
+    box.textContent = "We couldn't find an application with that reference ID. Please double-check it and try again.";
+    return false;
+  }
+  const tplMap = {New: settings.msgSubmitted, Reviewed: settings.msgReviewed, Accepted: settings.msgApproved, Declined: settings.msgRejected};
+  const message = fillTemplate(tplMap[entry.status] || settings.msgSubmitted, entry);
+  box.className = 'form-msg show ok';
+  box.innerHTML = `<b>Status: ${escapeHtml(entry.status)}</b><br>${escapeHtml(message)}`;
+  return false;
+}
+
+
+/* =========================================================
+   NAV / VIEW SWITCHING
+========================================================= */
+function toggleMobileNav(){
+  const nav = document.getElementById('mobileNav');
+  nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+}
+function toggleLoginNav(e){
+  e.stopPropagation();
+  const menu = document.getElementById('loginNavMenu');
+  const btn = e.currentTarget;
+  const isOpen = menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+function closeLoginNav(){
+  document.getElementById('loginNavMenu').classList.remove('open');
+}
+document.addEventListener('click', function(e){
+  const dropdown = document.getElementById('loginNavDropdown');
+  if(dropdown && !dropdown.contains(e.target)) closeLoginNav();
+});
+function goToAdmin(){
+  document.getElementById('site').style.display = 'none';
+  document.getElementById('admin-view').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function backToSite(){
+  document.getElementById('admin-view').style.display = 'none';
+  document.getElementById('site').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   ADMIN AUTH  (demo only — client-side check, not secure)
+========================================================= */
+const DEMO_PASSWORD = 'alderwood2026';
+let isAdminAuthed = false;
+
+function adminLogin(e){
+  e.preventDefault();
+  const val = document.getElementById('adminPass').value;
+  if(val === DEMO_PASSWORD){
+    isAdminAuthed = true;
+    document.getElementById('adminLoginScreen').style.display = 'none';
+    document.getElementById('adminShell').style.display = 'grid';
+    document.getElementById('adminLoginError').style.display = 'none';
+    renderAdmin();
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+  }
+  return false;
+}
+function adminLogout(){
+  isAdminAuthed = false;
+  document.getElementById('adminPass').value = '';
+  document.getElementById('adminShell').style.display = 'none';
+  document.getElementById('adminLoginScreen').style.display = 'flex';
+}
+
+function showAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(el=>{
+    el.style.display = el.dataset.tabPanel === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('#adminNav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  const duration = Math.min(6000, Math.max(2400, msg.length * 45));
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(()=> t.classList.remove('show'), duration);
+}
+
+/* =========================================================
+   ADMIN RENDER
+========================================================= */
+function renderAdmin(){
+  renderKpis();
+  renderAdminBsCalendar();
+  renderSlidesTable();
+  renderNoticesTable();
+  renderEventsTable();
+  renderFacultyTable();
+  renderGalleryTable();
+  renderAdmissionsTable();
+  renderSettingsForm();
+  renderCustomLinksTable();
+}
+
+function renderKpis(){
+  const newInquiries = admissions.filter(a=>a.status==='New').length;
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card"><div class="label">School calendar entries</div><div class="num">${bsEvents.length}</div><div class="sub">holidays, exams &amp; events</div></div>
+    <div class="kpi-card"><div class="label">Homepage slides</div><div class="num">${slides.length}</div><div class="sub">in rotation</div></div>
+    <div class="kpi-card"><div class="label">Notices</div><div class="num">${notices.length}</div><div class="sub">published</div></div>
+    <div class="kpi-card"><div class="label">Upcoming events</div><div class="num">${events.length}</div><div class="sub">on calendar</div></div>
+    <div class="kpi-card"><div class="label">Faculty profiles</div><div class="num">${faculty.length}</div><div class="sub">public</div></div>
+    <div class="kpi-card"><div class="label">New inquiries</div><div class="num">${newInquiries}</div><div class="sub">of ${admissions.length} total</div></div>
+  `;
+  const tbody = document.querySelector('#overviewAdmTable tbody');
+  const recent = [...admissions].slice(0,5);
+  tbody.innerHTML = recent.map(a=>`
+    <tr><td>${escapeHtml(a.parentName)} &rarr; ${escapeHtml(a.childName)}</td><td>${escapeHtml(a.grade)}</td><td class="mono">${fmtDateFull(a.date)}</td><td><span class="status-pill status-${a.status.toLowerCase()}">${a.status}</span></td></tr>
+  `).join('') || `<tr><td colspan="4" class="admin-empty">No inquiries yet.</td></tr>`;
+}
+
+function renderNoticesTable(){
+  const tbody = document.getElementById('noticesTableBody');
+  tbody.innerHTML = notices.map(n=>`
+    <tr>
+      <td><b>${escapeHtml(n.title)}</b><div style="color:var(--bark-2);font-size:12.5px;margin-top:3px;">${escapeHtml(n.body).slice(0,70)}${n.body.length>70?'…':''}</div></td>
+      <td>${escapeHtml(n.category)}</td>
+      <td class="mono">${fmtDateFull(n.date)}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openNoticeModal('${n.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('notices','${n.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="4" class="admin-empty">No notices yet. Add the first one.</td></tr>`;
+}
+function renderEventsTable(){
+  const tbody = document.getElementById('eventsTableBody');
+  tbody.innerHTML = [...events].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`
+    <tr>
+      <td><b>${escapeHtml(e.title)}</b><div style="color:var(--bark-2);font-size:12.5px;">${e.time}</div></td>
+      <td class="mono">${fmtDateFull(e.date)}</td>
+      <td>${escapeHtml(e.location)}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openEventModal('${e.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('events','${e.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="4" class="admin-empty">No events yet. Add the first one.</td></tr>`;
+}
+function renderFacultyTable(){
+  const tbody = document.getElementById('facultyTableBody');
+  tbody.innerHTML = faculty.map(f=>`
+    <tr>
+      <td style="display:flex;align-items:center;gap:10px;"><span class="color-swatch" style="background:${f.color}"></span><b>${escapeHtml(f.name)}</b></td>
+      <td>${escapeHtml(f.subject)}</td>
+      <td>${escapeHtml(f.band)}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openFacultyModal('${f.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('faculty','${f.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="4" class="admin-empty">No faculty profiles yet.</td></tr>`;
+}
+function renderGalleryTable(){
+  const tbody = document.getElementById('galleryTableBody');
+  tbody.innerHTML = gallery.map(g=>`
+    <tr>
+      <td style="display:flex;align-items:center;gap:10px;">
+        ${g.image ? `<img src="${g.image}" style="width:36px;height:36px;object-fit:cover;border-radius:6px;">` : `<span class="color-swatch" style="background:${g.color}"></span>`}
+        ${escapeHtml(g.caption)}
+      </td>
+      <td>${g.image ? 'Photo' : g.color}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openGalleryModal('${g.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('gallery','${g.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="3" class="admin-empty">No gallery tiles yet.</td></tr>`;
+}
+function renderSlidesTable(){
+  const tbody = document.getElementById('slidesTableBody');
+  tbody.innerHTML = slides.map((s,i)=>`
+    <tr>
+      <td class="row-actions" style="align-items:center;">
+        <button class="btn btn-outline btn-sm" ${i===0?'disabled':''} onclick="moveSlide(${i},-1)">&uarr;</button>
+        <button class="btn btn-outline btn-sm" ${i===slides.length-1?'disabled':''} onclick="moveSlide(${i},1)">&darr;</button>
+        <span class="mono" style="margin-left:4px;">${i+1}</span>
+      </td>
+      <td>
+        ${s.image ? `<img src="${s.image}" style="width:40px;height:28px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:8px;">` : ''}
+        <b>${escapeHtml(s.headline)} ${escapeHtml(s.emphasis)}</b><div style="color:var(--bark-2);font-size:12.5px;margin-top:3px;">${escapeHtml(s.subtitle).slice(0,70)}${s.subtitle.length>70?'…':''}</div>
+      </td>
+      <td>${escapeHtml(s.ctaText)}</td>
+      <td>${s.image ? 'Photo' : `<span class="color-swatch" style="background:${(SLIDE_ACCENTS[s.accent]||[])[0] ? 'linear-gradient(135deg,#f2a541,#1c6ea4)' : '#1c6ea4'}"></span> ${escapeHtml(s.accent)}`}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openSlideModal('${s.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('slides','${s.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="5" class="admin-empty">No slides yet. Add the first one.</td></tr>`;
+}
+async function moveSlide(i, dir){
+  const j = i + dir;
+  if(j < 0 || j >= slides.length) return;
+  [slides[i], slides[j]] = [slides[j], slides[i]];
+  await persistAll();
+  renderSlidesTable();
+  heroIndex = 0; initHeroSlider();
+  toast('Slide order updated');
+}
+function renderAdmissionsTable(){
+  const tbody = document.getElementById('admissionsTableBody');
+  tbody.innerHTML = admissions.map(a=>`
+    <tr>
+      <td><input type="checkbox" class="admChk" value="${a.id}"></td>
+      <td class="mono">${escapeHtml(a.refId||'—')}</td>
+      <td><b>${escapeHtml(a.parentName)}</b><div style="color:var(--bark-2);font-size:12.5px;">for ${escapeHtml(a.childName)}</div></td>
+      <td>${escapeHtml(a.email)}<div style="color:var(--bark-2);font-size:12.5px;">${escapeHtml(a.phone||'—')}</div></td>
+      <td>${escapeHtml(a.grade)}</td>
+      <td style="max-width:220px;">${escapeHtml(a.message||'—')}</td>
+      <td class="mono">${fmtDateFull(a.date)}</td>
+      <td>
+        <select class="admin-select" onchange="updateAdmissionStatus('${a.id}', this.value)">
+          ${['New','Reviewed','Accepted','Declined'].map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="printSingleAdmission('${a.id}')">Print</button><button class="btn btn-danger btn-sm" onclick="deleteItem('admissions','${a.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="9" class="admin-empty">No inquiries submitted yet.</td></tr>`;
+}
+function renderSettingsForm(){
+  document.getElementById('setSchoolName').value = settings.schoolName;
+  document.getElementById('setEstYear').value = settings.estYear;
+  document.getElementById('setGradeRange').value = settings.gradeRange;
+
+  const logoPreview = document.getElementById('logoPreview');
+  const logoWrap = document.getElementById('logoPreviewWrap');
+  if(settings.logoImage){ logoPreview.src = settings.logoImage; logoWrap.style.display = 'block'; }
+  else { logoWrap.style.display = 'none'; }
+
+  document.getElementById('setStat1Value').value = settings.heroStat1Value;
+  document.getElementById('setStat1Label').value = settings.heroStat1Label;
+  document.getElementById('setStat2Value').value = settings.heroStat2Value;
+  document.getElementById('setStat2Label').value = settings.heroStat2Label;
+  document.getElementById('setStat3Value').value = settings.heroStat3Value;
+  document.getElementById('setStat3Label').value = settings.heroStat3Label;
+
+  document.getElementById('setAboutHeading').value = settings.aboutHeading;
+  document.getElementById('setAboutBody').value = settings.aboutBody;
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('setValue'+i+'Title').value = settings['value'+i+'Title'];
+    document.getElementById('setValue'+i+'Desc').value = settings['value'+i+'Desc'];
+  });
+
+  document.getElementById('setPrincipalName').value = settings.principalName;
+  document.getElementById('setPrincipalMsg').value = settings.principalMsg;
+
+  document.getElementById('setMsgSubmitted').value = settings.msgSubmitted;
+  document.getElementById('setMsgReviewed').value = settings.msgReviewed;
+  document.getElementById('setMsgApproved').value = settings.msgApproved;
+  document.getElementById('setMsgRejected').value = settings.msgRejected;
+
+  document.getElementById('bandSettingsWrap').innerHTML = [1,2,3].map(i=>`
+    <div style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px;">
+      <div class="admin-form-grid">
+        <div class="field"><label>Band ${i} &mdash; badge label</label><input id="setBand${i}Badge" value="${escapeHtml(settings['band'+i+'Badge'])}"></div>
+        <div class="field"><label>Band ${i} &mdash; title</label><input id="setBand${i}Title" value="${escapeHtml(settings['band'+i+'Title'])}"></div>
+        <div class="field"><label>Band ${i} &mdash; grade range</label><input id="setBand${i}Grade" value="${escapeHtml(settings['band'+i+'Grade'])}"></div>
+        <div class="field"><label>Band ${i} &mdash; description</label><input id="setBand${i}Desc" value="${escapeHtml(settings['band'+i+'Desc'])}"></div>
+      </div>
+      <div class="field"><label>Band ${i} &mdash; bullet list (one per line)</label><textarea id="setBand${i}Bullets">${escapeHtml(settings['band'+i+'Bullets'])}</textarea></div>
+    </div>`).join('');
+
+  document.getElementById('setPhone').value = settings.phone;
+  document.getElementById('setEmail').value = settings.email;
+  document.getElementById('setAddress').value = settings.address;
+  document.getElementById('setOfficeHours').value = settings.officeHours;
+  document.getElementById('setFooterTagline').value = settings.footerTagline;
+}
+
+/* =========================================================
+   ADMIN CRUD ACTIONS
+========================================================= */
+async function updateAdmissionStatus(id, status){
+  const item = admissions.find(a=>a.id===id);
+  if(!item) return;
+  item.status = status;
+  await persistAll();
+  renderKpis();
+  const tplMap = {New: settings.msgSubmitted, Reviewed: settings.msgReviewed, Accepted: settings.msgApproved, Declined: settings.msgRejected};
+  const preview = fillTemplate(tplMap[status] || '', item);
+  toast(`Status set to ${status} — the family will see: "${preview.slice(0,70)}${preview.length>70?'…':''}"`);
+}
+
+/* =========================================================
+   ADMISSIONS — PRINT (single & bulk)
+========================================================= */
+function buildPrintableCard(a){
+  const logoHtml = settings.logoImage ? `<img src="${settings.logoImage}" alt="logo">` : '';
+  return `
+    <div class="print-card">
+      <div class="print-head">
+        ${logoHtml}
+        <div><h1>${escapeHtml(settings.schoolName)}</h1><p>Admission Inquiry Form &mdash; Reference ${escapeHtml(a.refId||'—')}</p></div>
+      </div>
+      <div class="print-title">Applicant details</div>
+      <div class="print-grid">
+        <div class="print-field"><label>Parent / Guardian</label><div>${escapeHtml(a.parentName)}</div></div>
+        <div class="print-field"><label>Student</label><div>${escapeHtml(a.childName)}</div></div>
+        <div class="print-field"><label>Grade applying for</label><div>${escapeHtml(a.grade)}</div></div>
+        <div class="print-field"><label>Submitted</label><div>${fmtDateFull(a.date)}</div></div>
+        <div class="print-field"><label>Email</label><div>${escapeHtml(a.email)}</div></div>
+        <div class="print-field"><label>Phone</label><div>${escapeHtml(a.phone||'—')}</div></div>
+      </div>
+      ${a.message ? `<div class="print-note"><b>Note from family:</b><br>${escapeHtml(a.message)}</div>` : ''}
+      <div class="print-title" style="margin-top:22px;">Status</div>
+      <span class="print-status">${escapeHtml(a.status)}</span>
+      <div class="print-foot">Printed ${fmtDateFull(new Date().toISOString().slice(0,10))} &middot; ${escapeHtml(settings.schoolName)} admissions office</div>
+    </div>`;
+}
+function runPrint(list){
+  if(!list.length) return toast('Nothing selected to print');
+  document.getElementById('printArea').innerHTML = list.map(buildPrintableCard).join('');
+  setTimeout(()=> window.print(), 60);
+}
+function printSingleAdmission(id){
+  const item = admissions.find(a=>a.id===id);
+  if(item) runPrint([item]);
+}
+function toggleAllAdmissionChecks(box){
+  document.querySelectorAll('.admChk').forEach(c=> c.checked = box.checked);
+}
+function printSelectedAdmissions(){
+  const ids = Array.from(document.querySelectorAll('.admChk:checked')).map(c=>c.value);
+  const list = admissions.filter(a=> ids.includes(a.id));
+  if(!list.length) return toast('Select at least one inquiry to print');
+  runPrint(list);
+}
+function printAllAdmissions(){
+  runPrint(admissions);
+}
+
+async function deleteItem(collection, id){
+  if(!confirm('Delete this item? This cannot be undone.')) return;
+  const map = {notices, events, faculty, gallery, admissions, slides, bsEvents, customLinks};
+  const arr = map[collection];
+  const idx = arr.findIndex(x=>x.id===id);
+  if(idx>-1) arr.splice(idx,1);
+  await persistAll();
+  renderAdmin();
+  renderPublicSite();
+  if(collection === 'slides') { heroIndex = 0; if(slides.length) initHeroSlider(); }
+  if(collection === 'bsEvents') { renderAdminBsCalendar(); renderPublicBsCalendar(); }
+  if(collection === 'customLinks') { renderCustomLinksTable(); renderLoginMenu(); }
+  toast('Deleted');
+}
+
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+
+function openNoticeModal(id){
+  const item = id ? notices.find(n=>n.id===id) : null;
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit notice':'New notice'}</h3>
+    <div class="field"><label>Title</label><input id="mTitle" value="${item?escapeHtml(item.title):''}"></div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Category</label><select id="mCategory">
+        ${['Calendar','Activities','Reminder','Health & Safety','Announcement'].map(c=>`<option ${item&&item.category===c?'selected':''}>${c}</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Date</label><input id="mDate" type="date" value="${item?item.date:new Date().toISOString().slice(0,10)}"></div>
+    </div>
+    <div class="field"><label>Body</label><textarea id="mBody">${item?escapeHtml(item.body):''}</textarea></div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveNotice('${item?item.id:''}')">${item?'Save changes':'Publish notice'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveNotice(id){
+  const title = document.getElementById('mTitle').value.trim();
+  if(!title) return toast('Title is required');
+  const data = {title, category:document.getElementById('mCategory').value, date:document.getElementById('mDate').value, body:document.getElementById('mBody').value.trim()};
+  if(id){ Object.assign(notices.find(n=>n.id===id), data); }
+  else { notices.unshift({id:uid(), ...data}); }
+  await persistAll();
+  closeModal(); renderAdmin(); renderPublicSite(); toast('Notice saved');
+}
+
+function openEventModal(id){
+  const item = id ? events.find(n=>n.id===id) : null;
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit event':'New event'}</h3>
+    <div class="field"><label>Event title</label><input id="mTitle" value="${item?escapeHtml(item.title):''}"></div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Date</label><input id="mDate" type="date" value="${item?item.date:new Date().toISOString().slice(0,10)}"></div>
+      <div class="field"><label>Time</label><input id="mTime" value="${item?escapeHtml(item.time):''}" placeholder="6:00 PM"></div>
+    </div>
+    <div class="field"><label>Location</label><input id="mLocation" value="${item?escapeHtml(item.location):''}"></div>
+    <div class="field"><label>Description</label><textarea id="mDesc">${item?escapeHtml(item.desc):''}</textarea></div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveEvent('${item?item.id:''}')">${item?'Save changes':'Add event'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveEvent(id){
+  const title = document.getElementById('mTitle').value.trim();
+  if(!title) return toast('Title is required');
+  const data = {title, date:document.getElementById('mDate').value, time:document.getElementById('mTime').value.trim(), location:document.getElementById('mLocation').value.trim(), desc:document.getElementById('mDesc').value.trim()};
+  if(id){ Object.assign(events.find(n=>n.id===id), data); }
+  else { events.push({id:uid(), ...data}); }
+  await persistAll();
+  closeModal(); renderAdmin(); renderPublicSite(); toast('Event saved');
+}
+
+const FAC_COLORS = ['#1c6ea4','#2f9bb0','#f2a541','#a3452b','#3a6f92','#8fcfe0'];
+function openFacultyModal(id){
+  const item = id ? faculty.find(n=>n.id===id) : null;
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit profile':'New faculty profile'}</h3>
+    <div class="admin-form-grid">
+      <div class="field"><label>Full name</label><input id="mName" value="${item?escapeHtml(item.name):''}"></div>
+      <div class="field"><label>Subject / role</label><input id="mSubject" value="${item?escapeHtml(item.subject):''}"></div>
+    </div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Grade band</label><select id="mBand">
+        ${['Lower School','Middle School','Upper School','All bands'].map(b=>`<option ${item&&item.band===b?'selected':''}>${b}</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Avatar color</label><select id="mColor">
+        ${FAC_COLORS.map(c=>`<option value="${c}" ${item&&item.color===c?'selected':''}>${c}</option>`).join('')}
+      </select></div>
+    </div>
+    <div class="field"><label>Short bio</label><textarea id="mBio">${item?escapeHtml(item.bio):''}</textarea></div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveFaculty('${item?item.id:''}')">${item?'Save changes':'Add profile'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveFaculty(id){
+  const name = document.getElementById('mName').value.trim();
+  if(!name) return toast('Name is required');
+  const data = {name, subject:document.getElementById('mSubject').value.trim(), band:document.getElementById('mBand').value, color:document.getElementById('mColor').value, bio:document.getElementById('mBio').value.trim()};
+  if(id){ Object.assign(faculty.find(n=>n.id===id), data); }
+  else { faculty.push({id:uid(), ...data}); }
+  await persistAll();
+  closeModal(); renderAdmin(); renderPublicSite(); toast('Profile saved');
+}
+
+function openGalleryModal(id){
+  const item = id ? gallery.find(n=>n.id===id) : null;
+  modalImageData = item ? (item.image || '') : '';
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit tile':'New gallery tile'}</h3>
+    <div class="field"><label>Caption</label><input id="mCaption" value="${item?escapeHtml(item.caption):''}"></div>
+    <div class="field"><label>Color (used if no photo is uploaded)</label><select id="mGColor">
+      ${FAC_COLORS.map(c=>`<option value="${c}" ${item&&item.color===c?'selected':''}>${c}</option>`).join('')}
+    </select></div>
+    <div class="field">
+      <label>Photo (optional)</label>
+      <input type="file" accept="image/*" id="mGalleryFile" onchange="handleModalImageUpload(event,'gallery')">
+      <div id="mGalleryPreviewWrap" style="margin-top:10px;${modalImageData?'':'display:none;'}">
+        <img id="mGalleryPreview" src="${modalImageData}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="clearModalImage('gallery')">Remove photo</button>
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveGallery('${item?item.id:''}')">${item?'Save changes':'Add tile'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveGallery(id){
+  const caption = document.getElementById('mCaption').value.trim();
+  if(!caption) return toast('Caption is required');
+  const data = {caption, color:document.getElementById('mGColor').value, image: modalImageData};
+  if(id){ Object.assign(gallery.find(n=>n.id===id), data); }
+  else { gallery.push({id:uid(), ...data}); }
+  await persistAll();
+  closeModal(); renderAdmin(); renderPublicSite(); toast('Gallery updated');
+}
+
+function openSlideModal(id){
+  const item = id ? slides.find(n=>n.id===id) : null;
+  modalImageData = item ? (item.image || '') : '';
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit slide':'New slide'}</h3>
+    <div class="field"><label>Eyebrow label</label><input id="mEyebrow" value="${item?escapeHtml(item.eyebrow):''}" placeholder="e.g. Now enrolling"></div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Headline (plain line)</label><input id="mHeadline" value="${item?escapeHtml(item.headline):''}" placeholder="e.g. Grow deep."></div>
+      <div class="field"><label>Headline (italic line)</label><input id="mEmphasis" value="${item?escapeHtml(item.emphasis):''}" placeholder="e.g. Reach far."></div>
+    </div>
+    <div class="field"><label>Subtitle</label><textarea id="mSubtitle">${item?escapeHtml(item.subtitle):''}</textarea></div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Button text</label><input id="mCtaText" value="${item?escapeHtml(item.ctaText):'Learn more'}"></div>
+      <div class="field"><label>Button links to</label><select id="mCtaLink">
+        ${[['#admissions','Admissions'],['#about','About'],['#academics','Academics'],['#faculty','Faculty'],['#gallery','Gallery'],['#notices','Notices'],['#events','Events'],['#contact','Contact']].map(([v,l])=>`<option value="${v}" ${item&&item.ctaLink===v?'selected':''}>${l}</option>`).join('')}
+      </select></div>
+    </div>
+    <div class="field"><label>Accent color (used if no photo is uploaded)</label><select id="mAccent">
+      ${['gold','teal','blue','navy'].map(a=>`<option value="${a}" ${item&&item.accent===a?'selected':''}>${a.charAt(0).toUpperCase()+a.slice(1)}</option>`).join('')}
+    </select></div>
+    <div class="field">
+      <label>Background photo (optional)</label>
+      <input type="file" accept="image/*" id="mSlideFile" onchange="handleModalImageUpload(event,'slide')">
+      <div id="mSlidePreviewWrap" style="margin-top:10px;${modalImageData?'':'display:none;'}">
+        <img id="mSlidePreview" src="${modalImageData}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="clearModalImage('slide')">Remove photo</button>
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveSlide('${item?item.id:''}')">${item?'Save changes':'Add slide'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveSlide(id){
+  const headline = document.getElementById('mHeadline').value.trim();
+  if(!headline) return toast('Headline is required');
+  const data = {
+    eyebrow: document.getElementById('mEyebrow').value.trim() || 'Alderwood School',
+    headline,
+    emphasis: document.getElementById('mEmphasis').value.trim(),
+    subtitle: document.getElementById('mSubtitle').value.trim(),
+    ctaText: document.getElementById('mCtaText').value.trim() || 'Learn more',
+    ctaLink: document.getElementById('mCtaLink').value,
+    accent: document.getElementById('mAccent').value,
+    image: modalImageData,
+  };
+  if(id){ Object.assign(slides.find(n=>n.id===id), data); }
+  else { slides.push({id:uid(), ...data}); }
+  await persistAll();
+  closeModal(); renderAdmin();
+  heroIndex = 0; initHeroSlider();
+  toast('Slide saved');
+}
+
+/* =========================================================
+   ADMIN — NEPALI (B.S.) CALENDAR
+========================================================= */
+function renderAdminBsCalendar(){
+  if(adminBsYear === undefined) return;
+  document.getElementById('adminBsMonthLabel').textContent = NEPALI_MONTHS[adminBsMonth-1] + ' ' + adminBsYear;
+  buildBsCalendarGrid(adminBsYear, adminBsMonth, 'adminBscalGrid');
+  const t = settings.bsToday;
+  document.getElementById('adminBsTodayLabel').textContent = t
+    ? `Site "today" is set to ${NEPALI_MONTHS[t.month-1]} ${t.day}, ${t.year} B.S.${t.tithi ? ' — Tithi: '+t.tithi : ''} Browse to the right month and click "Mark this as today" to correct it.`
+    : 'Site "today" has not been set yet.';
+  document.getElementById('monthLenYearLabel').textContent = adminBsYear;
+  renderMonthLenInputs();
+  renderBsEventsTable();
+}
+function adminBsChangeMonth(delta){
+  adminBsMonth += delta;
+  if(adminBsMonth < 1){ adminBsMonth = 12; adminBsYear--; }
+  if(adminBsMonth > 12){ adminBsMonth = 1; adminBsYear++; }
+  renderAdminBsCalendar();
+}
+const TITHI_LIST = [
+  'Shukla Pratipada','Shukla Dwitiya','Shukla Tritiya','Shukla Chaturthi','Shukla Panchami',
+  'Shukla Shashthi','Shukla Saptami','Shukla Ashtami','Shukla Navami','Shukla Dashami',
+  'Shukla Ekadashi','Shukla Dwadashi','Shukla Trayodashi','Shukla Chaturdashi','Purnima',
+  'Krishna Pratipada','Krishna Dwitiya','Krishna Tritiya','Krishna Chaturthi','Krishna Panchami',
+  'Krishna Shashthi','Krishna Saptami','Krishna Ashtami','Krishna Navami','Krishna Dashami',
+  'Krishna Ekadashi','Krishna Dwadashi','Krishna Trayodashi','Krishna Chaturdashi','Amavasya'
+];
+function openSetTodayModal(){
+  const maxDay = daysInBsMonth(adminBsYear, adminBsMonth);
+  const current = settings.bsToday || {};
+  document.getElementById('modalBox').innerHTML = `
+    <h3>Mark today on the School Calendar</h3>
+    <p style="font-size:12.5px;color:var(--bark-2);margin-bottom:16px;">Setting this updates the "Today" marker and header date for every visitor.</p>
+    <div class="admin-form-grid">
+      <div class="field"><label>Day of ${NEPALI_MONTHS[adminBsMonth-1]} ${adminBsYear} B.S.</label><input type="number" min="1" max="${maxDay}" id="mTodayDay" value="${current.month===adminBsMonth && current.year===adminBsYear ? current.day : 1}"></div>
+      <div class="field"><label>Tithi</label><select id="mTodayTithi">
+        ${TITHI_LIST.map(t=>`<option ${current.tithi===t?'selected':''}>${t}</option>`).join('')}
+      </select></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveSetToday()">Save</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveSetToday(){
+  const maxDay = daysInBsMonth(adminBsYear, adminBsMonth);
+  let day = parseInt(document.getElementById('mTodayDay').value, 10);
+  if(!day || day < 1) day = 1;
+  if(day > maxDay) day = maxDay;
+  const tithi = document.getElementById('mTodayTithi').value;
+  settings.bsToday = { year: adminBsYear, month: adminBsMonth, day, tithi };
+  await persistAll();
+  closeModal();
+  renderAdminBsCalendar();
+  renderPublicBsCalendar();
+  renderTopbarClock();
+  toast('Today marked on the School Calendar');
+}
+function renderMonthLenInputs(){
+  const lens = getBsMonthLengths(adminBsYear);
+  document.getElementById('monthLenInputs').innerHTML = NEPALI_MONTHS.map((name,i)=>`
+    <div class="field"><label>${name}</label><input type="number" min="28" max="32" id="mlen_${i}" value="${lens[i]}"></div>
+  `).join('');
+}
+async function saveMonthLengths(){
+  const arr = NEPALI_MONTHS.map((_,i)=>{
+    const v = parseInt(document.getElementById('mlen_'+i).value, 10);
+    return (v>=28 && v<=32) ? v : DEFAULT_BS_MONTH_LENGTHS[i];
+  });
+  bsMonthLengths[String(adminBsYear)] = arr;
+  await persistAll();
+  renderAdminBsCalendar();
+  renderPublicBsCalendar();
+  toast('Month lengths saved for ' + adminBsYear + ' B.S.');
+}
+function renderBsEventsTable(){
+  const filterEl = document.getElementById('bsFilterType');
+  const filter = filterEl ? filterEl.value : '';
+  const list = [...bsEvents]
+    .filter(e=> !filter || e.type === filter)
+    .sort((a,b)=> bsOrdinal(a.bsYear,a.bsMonth,a.bsDay) - bsOrdinal(b.bsYear,b.bsMonth,b.bsDay));
+  document.getElementById('bsEventsTableBody').innerHTML = list.map(e=>`
+    <tr>
+      <td class="mono">${NEPALI_MONTHS[e.bsMonth-1]} ${e.bsDay}, ${e.bsYear}</td>
+      <td><b>${escapeHtml(e.title)}</b></td>
+      <td>${escapeHtml(e.type)}</td>
+      <td>${escapeHtml(e.note || '—')}</td>
+      <td class="row-actions"><button class="btn btn-outline btn-sm" onclick="openBsEventModal('${e.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteItem('bsEvents','${e.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="5" class="admin-empty">No calendar entries yet.</td></tr>`;
+}
+function openBsEventModal(id){
+  const item = id ? bsEvents.find(e=>e.id===id) : null;
+  document.getElementById('modalBox').innerHTML = `
+    <h3>${item?'Edit calendar entry':'New calendar entry'}</h3>
+    <div class="field"><label>Title</label><input id="mBsTitle" value="${item?escapeHtml(item.title):''}" placeholder="e.g. Dashain Holiday"></div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Type</label><select id="mBsType">
+        ${['Holiday','Exam','Event','Other'].map(t=>`<option ${item&&item.type===t?'selected':''}>${t}</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Nepali year (B.S.)</label><input type="number" id="mBsYear" value="${item?item.bsYear:adminBsYear}"></div>
+    </div>
+    <div class="admin-form-grid">
+      <div class="field"><label>Month</label><select id="mBsMonth">
+        ${NEPALI_MONTHS.map((n,i)=>`<option value="${i+1}" ${item ? (item.bsMonth===i+1?'selected':'') : (adminBsMonth===i+1?'selected':'')}>${n}</option>`).join('')}
+      </select></div>
+      <div class="field"><label>Day</label><input type="number" min="1" max="32" id="mBsDay" value="${item?item.bsDay:1}"></div>
+    </div>
+    <div class="field"><label>Note (optional)</label><textarea id="mBsNote">${item?escapeHtml(item.note||''):''}</textarea></div>
+    <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveBsEvent('${item?item.id:''}')">${item?'Save changes':'Add entry'}</button></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+async function saveBsEvent(id){
+  const title = document.getElementById('mBsTitle').value.trim();
+  if(!title) return toast('Title is required');
+  const bsYear = parseInt(document.getElementById('mBsYear').value, 10) || adminBsYear;
+  const bsMonth = parseInt(document.getElementById('mBsMonth').value, 10);
+  let bsDay = parseInt(document.getElementById('mBsDay').value, 10) || 1;
+  const maxDay = daysInBsMonth(bsYear, bsMonth);
+  if(bsDay < 1) bsDay = 1;
+  if(bsDay > maxDay) bsDay = maxDay;
+  const data = { title, type: document.getElementById('mBsType').value, bsYear, bsMonth, bsDay, note: document.getElementById('mBsNote').value.trim() };
+  if(id){ Object.assign(bsEvents.find(e=>e.id===id), data); }
+  else { bsEvents.push({id:uid(), ...data}); }
+  await persistAll();
+  closeModal();
+  renderAdminBsCalendar();
+  renderPublicBsCalendar();
+  toast('Calendar entry saved');
+}
+
+async function saveSettings(){
+  const bandUpdates = {};
+  [1,2,3].forEach(i=>{
+    bandUpdates['band'+i+'Badge'] = document.getElementById('setBand'+i+'Badge').value.trim();
+    bandUpdates['band'+i+'Title'] = document.getElementById('setBand'+i+'Title').value.trim();
+    bandUpdates['band'+i+'Grade'] = document.getElementById('setBand'+i+'Grade').value.trim();
+    bandUpdates['band'+i+'Desc'] = document.getElementById('setBand'+i+'Desc').value.trim();
+    bandUpdates['band'+i+'Bullets'] = document.getElementById('setBand'+i+'Bullets').value;
+  });
+  const valueUpdates = {};
+  [1,2,3,4].forEach(i=>{
+    valueUpdates['value'+i+'Title'] = document.getElementById('setValue'+i+'Title').value.trim();
+    valueUpdates['value'+i+'Desc'] = document.getElementById('setValue'+i+'Desc').value.trim();
+  });
+  settings = {
+    ...settings,
+    schoolName: document.getElementById('setSchoolName').value.trim() || settings.schoolName,
+    estYear: document.getElementById('setEstYear').value.trim(),
+    gradeRange: document.getElementById('setGradeRange').value.trim(),
+    heroStat1Value: document.getElementById('setStat1Value').value.trim(),
+    heroStat1Label: document.getElementById('setStat1Label').value.trim(),
+    heroStat2Value: document.getElementById('setStat2Value').value.trim(),
+    heroStat2Label: document.getElementById('setStat2Label').value.trim(),
+    heroStat3Value: document.getElementById('setStat3Value').value.trim(),
+    heroStat3Label: document.getElementById('setStat3Label').value.trim(),
+    aboutHeading: document.getElementById('setAboutHeading').value.trim(),
+    aboutBody: document.getElementById('setAboutBody').value.trim(),
+    ...valueUpdates,
+    principalName: document.getElementById('setPrincipalName').value.trim(),
+    principalMsg: document.getElementById('setPrincipalMsg').value.trim(),
+    msgSubmitted: document.getElementById('setMsgSubmitted').value.trim(),
+    msgReviewed: document.getElementById('setMsgReviewed').value.trim(),
+    msgApproved: document.getElementById('setMsgApproved').value.trim(),
+    msgRejected: document.getElementById('setMsgRejected').value.trim(),
+    ...bandUpdates,
+    phone: document.getElementById('setPhone').value.trim(),
+    email: document.getElementById('setEmail').value.trim(),
+    address: document.getElementById('setAddress').value.trim(),
+    officeHours: document.getElementById('setOfficeHours').value.trim(),
+    footerTagline: document.getElementById('setFooterTagline').value.trim(),
+  };
+  await persistAll();
+  renderPublicSite();
+  toast('Settings saved');
+}
+
+/* =========================================================
+   BOOT
+========================================================= */
+initData();
+</script>
+
+</body>
+</html>
